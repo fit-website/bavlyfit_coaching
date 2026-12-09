@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAVLY FIT — Train Smarter · Online Fitness Coaching</title>
+<style>
+:root{--bg:#fffdf7;--alt:#f8f1de;--surface:#fff;--text:#1b1608;--muted:#6a6150;--line:#eadfc4;--accent:#a87400;--accent-2:#14110a;--on-accent:#1a1200;--ph1:#f5ecd3;--ph2:#eadcb4;--shadow:0 1px 2px rgba(60,42,0,.05),0 8px 24px rgba(60,42,0,.06);--shadow-h:0 2px 4px rgba(60,42,0,.06),0 16px 36px rgba(60,42,0,.12);--ease:cubic-bezier(.22,.61,.36,1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0c;--alt:#111114;--surface:#17171b;--text:#f5efe2;--muted:#a9a190;--line:#2c2a22;--accent:#f2c24a;--accent-2:#f2c24a;--on-accent:#1a1200;--ph1:#1c1c21;--ph2:#25252b;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.4),0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0a0a0c;--alt:#111114;--surface:#17171b;--text:#f5efe2;--muted:#a9a190;--line:#2c2a22;--accent:#f2c24a;--accent-2:#f2c24a;--on-accent:#1a1200;--ph1:#1c1c21;--ph2:#25252b;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.4),0 16px 36px rgba(0,0,0,.45)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+section:nth-of-type(even){background:var(--alt)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1,h2,h3{line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+h1{font-size:clamp(36px,6vw,62px)}h2{font-size:clamp(26px,4vw,40px)}h3{font-size:19px}
+p{margin:0 0 14px;color:var(--muted)}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;border:1px solid var(--accent);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,154,18,.28)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+.ph{background:linear-gradient(135deg,var(--ph1),var(--ph2));border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:12px;min-height:120px;transition:transform .5s var(--ease)}
+.ph.tall{aspect-ratio:4/5}.ph.wide{aspect-ratio:16/9}.ph.logo{min-height:60px;aspect-ratio:auto;font-weight:600;letter-spacing:.03em}
+a:hover>.ph,.card:hover .ph.tall{transform:scale(1.02)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}section{padding:60px 0}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.bar{background:var(--accent-2);color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar{color:#0a0a0c}}
+.bar a{font-weight:700;text-underline-offset:3px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+header.nav .btn{padding:8px 16px;font-size:14px;border-radius:8px}
+.logo-box{font-weight:800;letter-spacing:.08em;font-size:18px}
+nav{display:flex;gap:22px;font-size:14px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;color:var(--muted);white-space:nowrap;position:relative;padding:4px 0;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a:hover{color:var(--text)}nav a:hover::after{transform:scaleX(1)}
+.hero{padding-top:72px;background:radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent)}
+.hero .grid{align-items:center}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+
+
+
+section.story{background:radial-gradient(700px 360px at 0% 0%,rgba(242,194,74,.16),transparent),#0a0a0c!important;color:#f1ebdc;overflow:hidden}
+.story h2,.story h3{color:#fff}.story p{color:#b3ab98}.story .eyebrow{color:#f2c24a}
+.timeline{list-style:none;margin:56px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:linear-gradient(#f2c24a,rgba(242,194,74,.08));transform:scaleY(0);transform-origin:top;transition:transform 1.8s var(--ease)}
+.timeline.in::before{transform:scaleY(1)}
+.timeline li{position:relative;padding:0 0 52px 64px}
+.timeline li::before{content:"";position:absolute;left:11px;top:10px;width:18px;height:18px;border-radius:50%;background:#0a0a0c;border:3px solid #f2c24a;box-shadow:0 0 0 6px rgba(242,194,74,.16);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.timeline li:hover::before{box-shadow:0 0 0 10px rgba(242,194,74,.25);transform:scale(1.12)}
+.timeline .yr{display:block;font-size:clamp(52px,10vw,104px);font-weight:900;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(242,194,74,.5);margin-bottom:6px;transition:-webkit-text-stroke-color .4s,color .4s}
+.timeline li:hover .yr{color:rgba(242,194,74,.18);-webkit-text-stroke-color:#f2c24a}
+.timeline small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f2c24a;font-weight:700;margin-bottom:6px}
+.timeline li p{max-width:46ch;margin:0}
+.pull{font-size:clamp(20px,3vw,28px);line-height:1.4;color:#fff!important;border-left:3px solid #f2c24a;padding-left:22px;max-width:720px;margin:12px 0 0!important;font-style:italic}
+@media(min-width:900px){.timeline::before{left:50%}.timeline li{width:50%;padding:0 60px 64px 0;text-align:right}.timeline li p{margin-left:auto}.timeline li:nth-child(even){margin-left:50%;padding:0 0 64px 60px;text-align:left}.timeline li:nth-child(even) p{margin-left:0}.timeline li::before{left:auto;right:-9px}.timeline li:nth-child(even)::before{right:auto;left:-9px}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan{display:flex;flex-direction:column}
+.plan ul{padding-left:18px;color:var(--muted);margin:14px 0 22px;flex:1}
+.plan li{margin-bottom:6px}
+.price{font-size:34px;font-weight:800;color:var(--text)}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--muted);transition:all .25s}
+
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent);transition:transform .3s var(--ease)}
+summary:hover{color:var(--accent)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+form{display:grid;gap:12px;max-width:420px}
+input{padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.scroll-x{overflow-x:auto}
+footer{background:var(--accent-2);color:#d4cdb9;padding:56px 0 40px;font-size:14px}
+footer p,footer .note{color:#b3ab98}footer strong{color:#fff}
+footer a{color:#b3ab98;display:block;margin:6px 0;text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{background:#050505}}
+.note{font-size:12px;color:var(--muted)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.tabs{flex-wrap:wrap}.tabs span{cursor:pointer;user-select:none}.tabs span:hover{border-color:var(--accent);color:var(--text)}
+.tabs span.on,.tabs span.on:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.price s{font-size:16px;font-weight:400;color:var(--muted);margin-left:6px}
+.price small{font-size:14px;font-weight:400;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.bonus{color:var(--accent);font-weight:600;font-size:14px;min-height:22px;margin:0}
+nav{min-width:0}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap;transition:border-color .2s,color .2s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.car>*{flex:0 0 min(250px,72%);scroll-snap-align:start}
+#car1,#car2{scrollbar-width:none;-ms-overflow-style:none}#car1::-webkit-scrollbar,#car2::-webkit-scrollbar{display:none}
+#car1>*{flex-basis:min(340px,84%)}#car2>*{flex-basis:min(300px,80%)}
+.car-ctl{display:flex;gap:10px;margin-top:16px}
+.car-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:20px;transition:all .25s var(--ease)}
+.car-ctl button:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:scale(1.06)}
+.prod .tag{position:absolute;top:14px;left:14px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.08em}
+.prod{position:relative;display:flex;flex-direction:column;gap:6px}
+.prod .pr{font-weight:800;font-size:20px;color:var(--text)}.prod .pr s{font-weight:400;font-size:14px;color:var(--muted);margin-left:6px}
+.prod .btn{margin-top:auto;text-align:center;cursor:pointer;font:inherit;font-weight:600}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;margin:14px 0}
+.code b{letter-spacing:.08em}
+.code button{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .2s}
+.code button:hover{transform:translateY(-1px)}
+#programs{display:none}#programs.show{display:block}
+section.how{background:var(--bg)!important}
+.how .head{text-align:center;max-width:620px;margin:0 auto 48px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{position:relative;padding:30px 26px;border-top:3px solid var(--accent)}
+.step .sn{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin-bottom:14px}
+.step h3{margin-bottom:8px}
+@media(min-width:721px){.step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-25px;width:26px;height:2px;background:var(--line)}}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+.cta-panel{margin-top:40px;border-radius:20px;padding:40px;background:linear-gradient(135deg,#0a0a0c,#2a2108);color:#fff;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow-h)}
+.cta-panel h3{color:#fff;font-size:24px;margin-bottom:6px}.cta-panel p{color:#c9c2ae;margin:0}
+.cta-act{display:flex;gap:12px;flex-wrap:wrap}
+.cta-panel .btn{background:#fff;color:#0a0a0c;border-color:#fff}
+.cta-panel .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#c9c2ae}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:#25d366;color:#06361b;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.wa:hover{transform:translateY(-3px)}
+.news{display:flex;gap:10px;max-width:460px;flex-wrap:wrap}.news input{flex:1;min-width:200px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.news button{background:#fff;color:#0a0a0c;border:0;border-radius:10px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer;min-height:46px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);color:var(--text);z-index:60;transform:translateX(100%);transition:transform .4s var(--ease);padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;display:flex;flex-direction:column;border-left:1px solid var(--line);box-shadow:var(--shadow-h)}
+#drawer.open{transform:none}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s;z-index:50}
+#shade.open{opacity:1;pointer-events:auto}
+#items{flex:1;overflow:auto;margin:16px 0}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ci button{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:13px}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(720px,92vw);box-shadow:var(--shadow-h)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+dialog input{width:100%}
+
+/* ---- responsive ---- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip;overflow-wrap:break-word}
+.grid>*,.wrap>*{min-width:0}
+.wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.hero .g3{grid-template-columns:repeat(3,1fr);gap:12px}.stat b{font-size:clamp(24px,6vw,34px)}
+.certs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}
+.menu-btn{display:none}
+dialog{max-height:90dvh;overflow:auto}
+@media(max-width:720px){
+section{padding:56px 0}.hero{padding-top:40px}
+.hero .ph.tall,#story .ph.tall{aspect-ratio:4/3}
+.cta-panel{padding:30px 24px}
+footer{padding-bottom:96px}
+.wa{padding:12px 16px;font-size:14px;right:12px}
+}
+@media(max-width:380px){
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header.nav .wrap{gap:10px}.logo-box{font-size:16px}header.nav .btn{padding:8px 12px;font-size:13px}
+.card{padding:20px}.cta-panel{padding:26px 20px}.price{font-size:28px}.tabs span{padding:5px 11px}
+.timeline li{padding-left:50px}.timeline::before{left:15px}.timeline li::before{left:7px}
+.btn{padding:12px 18px}
+}
+@media(max-height:480px) and (orientation:landscape){
+header.nav{position:relative}section{padding:44px 0}.hero{padding-top:28px}
+}
+@media(hover:none){
+.card:hover{transform:none;box-shadow:var(--shadow);border-color:var(--line)}
+.btn:hover{transform:none;box-shadow:none}
+.timeline li:hover::before{transform:none}.timeline li:hover .yr{color:transparent}
+}
+@media(min-width:1600px){body{font-size:18px}.wrap{max-width:1320px}header.nav .wrap{height:76px}nav{font-size:15px}}
+@media(min-width:2200px){body{font-size:22px}.wrap{max-width:1700px}h1{font-size:80px}h2{font-size:48px}header.nav .wrap{height:92px}nav{font-size:18px}}
+@media(min-width:3000px){body{font-size:28px}.wrap{max-width:2200px}h1{font-size:104px}h2{font-size:64px}header.nav .wrap{height:116px}nav{font-size:24px}}
+@media print{header.nav,.wa,#drawer,#shade,.bar{display:none!important}.rv{opacity:1!important;transform:none!important}section{padding:24px 0;break-inside:avoid}}
+.two>div+div{margin-top:24px}
+@media(min-width:900px){
+.timeline li.pair{width:100%;margin-left:0;padding:0 0 64px;text-align:center}
+.timeline li.pair::before{left:50%;right:auto;margin-left:-9px}
+.timeline li.pair .two{display:grid;grid-template-columns:1fr 1fr}
+.timeline li.pair .two>div+div{margin-top:0}
+.timeline li.pair .two>div:first-child{text-align:right;padding-right:60px}
+.timeline li.pair .two>div:last-child{text-align:left;padding-left:60px}
+.timeline li.pair .two>div:first-child p{margin-left:auto}
+.timeline li.pair .two>div:last-child p{margin-left:0}
+}
+@media(max-width:900px){.g3{grid-template-columns:repeat(3,1fr)}}
+/* ---- Arabic / RTL ---- */
+.logo-box,header.nav .btn,.lang-btn{white-space:nowrap;flex-shrink:0}
+@media(max-width:560px){
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 108px)}
+header.nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:4px;row-gap:0;column-gap:8px}
+.logo-box{margin-inline-end:auto}
+header.nav nav{order:3;flex:0 0 100%;margin:0;padding:6px 0 6px}
+}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font-size:13px;white-space:nowrap;font-weight:600;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.lang-btn svg{flex:none;color:var(--accent);transition:transform .5s var(--ease)}
+.lang-btn:hover svg{transform:rotate(25deg)}
+[dir=rtl] body{font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .eyebrow,[dir=rtl] .badge,[dir=rtl] .step .sn,[dir=rtl] .timeline small,[dir=rtl] .timeline .yr,[dir=rtl] .prod .tag,[dir=rtl] .stat b{letter-spacing:0}
+[dir=rtl] .plan ul{padding-left:0;padding-right:18px}
+[dir=rtl] .price s{margin-left:0;margin-right:6px}
+[dir=rtl] .prod .tag{left:auto;right:14px}
+[dir=rtl] .step:not(:last-child)::after{right:auto;left:-25px}
+[dir=rtl] nav a::after{transform-origin:right}
+[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%);border-left:0;border-right:1px solid var(--line)}
+[dir=rtl] #drawer.open{transform:none}
+[dir=rtl] .wa{right:auto;left:18px}
+[dir=rtl] .car{direction:ltr}[dir=rtl] .car>*{direction:rtl}
+[dir=rtl] .timeline::before{left:auto;right:19px}
+[dir=rtl] .timeline li{padding:0 64px 52px 0}
+[dir=rtl] .timeline li::before{left:auto;right:11px}
+@media(max-width:720px){[dir=rtl] .plan ul{padding-right:14px;padding-left:0}[dir=rtl] .prod .tag{right:8px;left:auto}[dir=rtl] .wa{left:12px;right:auto}}
+@media(max-width:380px){[dir=rtl] .timeline::before{right:15px}[dir=rtl] .timeline li{padding:0 50px 52px 0}[dir=rtl] .timeline li::before{right:7px}}
+@media(min-width:900px){
+[dir=rtl] .timeline::before{left:50%;right:auto}
+[dir=rtl] .timeline li{width:50%;padding:0 0 64px 60px;text-align:left}
+[dir=rtl] .timeline li p{margin-left:0;margin-right:auto}
+[dir=rtl] .timeline li:nth-child(even){margin-left:0;margin-right:50%;padding:0 60px 64px 0;text-align:right}
+[dir=rtl] .timeline li:nth-child(even) p{margin-right:0;margin-left:auto}
+[dir=rtl] .timeline li::before{right:auto;left:-9px}
+[dir=rtl] .timeline li:nth-child(even)::before{left:auto;right:-9px}
+}
+
+/* ---- mobile experience ---- */
+.prog{position:absolute;inset-inline-start:0;bottom:-1px;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent);z-index:2;pointer-events:none;will-change:transform}[dir=rtl] .prog{transform-origin:right}
+.mbar{display:none}
+@media(max-width:720px){
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+body{font-size:15px;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.bar{font-size:12px;padding:7px 12px;line-height:1.35}
+section{padding:42px 0}
+h1{font-size:clamp(30px,8.5vw,40px)}h2{font-size:clamp(23px,6.4vw,30px);margin-bottom:10px}
+p{margin-bottom:10px}
+.hero{padding-top:26px}.hero .ph.tall{aspect-ratio:16/10}
+.hero p .btn{display:block;text-align:center;margin-bottom:10px}
+header.nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:0;row-gap:0;column-gap:8px}
+header.nav .btn{display:none}
+.logo-box{margin-inline-end:auto;font-size:17px}
+header.nav nav{order:3;flex:0 0 100%;margin:0;padding:6px 0 8px;gap:8px}
+header.nav nav a{padding:6px 13px;border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--text);font-size:13px}
+header.nav nav a::after{display:none}
+.wrap>.g3,.wrap>.g4,.wrap>.steps,.wrap>.plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-24px;padding:2px 24px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wrap>.g3::-webkit-scrollbar,.wrap>.g4::-webkit-scrollbar,.wrap>.steps::-webkit-scrollbar,.wrap>.plans::-webkit-scrollbar{display:none}
+.wrap>.g3>*,.wrap>.g4>*,.wrap>.steps>*{flex:0 0 78%;scroll-snap-align:center}
+.wrap>.g4>*{flex-basis:62%}
+.wrap>.plans>*{flex:0 0 88%;scroll-snap-align:center}
+.step:not(:last-child)::after{display:none}
+.certs{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.certs .card{padding:10px 6px}.certs b{font-size:12px}.certs .note{font-size:10px}
+.ph.wide{aspect-ratio:2/1}
+.card{padding:20px}
+.timeline{margin-top:30px}.timeline li{padding-bottom:26px}.timeline .yr{font-size:44px}.timeline li p{font-size:14px}
+.cta-panel{padding:26px 20px;margin-top:24px}.cta-panel .btn{display:block;text-align:center;width:100%}.cta-act{width:100%}
+footer{padding:34px 0 20px}
+.wa{display:none}
+.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(60,42,0,.08)}
+.mbar .btn{flex:1;text-align:center;padding:12px 10px;font-size:15px}
+.mbar .wa-b{flex:0 0 36%;background:#25d366;border-color:#25d366;color:#06361b}
+}
+@media(max-width:380px){.wrap>.g3,.wrap>.g4,.wrap>.steps,.wrap>.plans{margin-inline:-16px;padding-inline:16px}}
+@media(max-width:720px){
+#story .ph.tall{aspect-ratio:16/9}
+.timeline .yr{font-size:36px}.timeline li{padding-bottom:22px}.timeline small{display:none}.timeline li p{font-size:13.5px}
+.wrap>.g3 .ph.tall{aspect-ratio:4/3}
+.car .ph.tall{aspect-ratio:3/4}#car2>*{flex-basis:170px}
+}
+
+/* ---- nav: tab-style on phones, active section highlight ---- */
+header.nav nav a.on{color:var(--text)}header.nav nav a.on::after{transform:scaleX(1)}
+@media(max-width:720px){
+header.nav nav{padding:0;gap:22px;margin-top:8px;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent 100%)}
+[dir=rtl] header.nav nav{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 34px),transparent 100%)}
+header.nav nav a{background:none;border-radius:0;padding:11px 0 9px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+header.nav nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+}
+
+/* ---- performance ---- */
+.rv.in{transition-delay:0s}
+.card.rv.in{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+@media(max-width:720px){.rv{opacity:1!important;transform:none!important;transition:none!important}}
+@media(hover:none){.card{box-shadow:0 1px 2px rgba(60,42,0,.06)}.card:hover{box-shadow:0 1px 2px rgba(60,42,0,.06)}}
+#shade{visibility:hidden}#shade.open{visibility:visible}
+
+/* ---- package comparison ---- */
+#compare .head{text-align:center;max-width:620px;margin:0 auto 34px}
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th,.cmp td{padding:16px 14px;text-align:center;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+.cmp thead th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:18px 14px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.cmp th[scope=row]{text-align:start;font-weight:600;color:var(--text);width:44%}
+.cmp .gold{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.cmp thead th.gold{color:var(--accent)}
+.cmp thead th:first-child{text-align:start}
+.cmp tbody td{color:var(--muted)}
+.cmp tfoot td{border-bottom:0;padding:20px 12px}
+.cmp tfoot .btn{display:block;text-align:center;padding:12px 10px;font-size:14px}
+.cmp i{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-style:normal}
+.cmp i.y{background:rgba(22,163,74,.14);color:#16a34a}.cmp i.n{background:var(--ph1);color:var(--muted)}
+.cmp svg{width:14px;height:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp .pill{display:inline-block;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+[dir=rtl] .cmp thead th{letter-spacing:0}
+@media(max-width:720px){.cmp th,.cmp td{padding:11px 6px;font-size:12px}.cmp thead th{font-size:10.5px;letter-spacing:.06em;padding:13px 6px}.cmp th[scope=row]{width:40%;padding-inline:10px}.cmp tfoot .btn{padding:10px 4px;font-size:12px}.cmp i{width:22px;height:22px}.cmp svg{width:12px;height:12px}}
+
+/* ---- silver & gold theme ---- */
+section#compare{background:radial-gradient(700px 380px at 95% 0%,rgba(245,184,48,.22),transparent 62%),radial-gradient(700px 380px at 5% 0%,rgba(190,201,220,.18),transparent 62%),repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 24px),#0a0a0c!important;position:relative;overflow:hidden;color:#f1ebdc}
+section#compare::before,section#compare::after{content:"";position:absolute;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520' fill='none' stroke='white' stroke-opacity='.085'%3E%3Ccircle cx='260' cy='260' r='250' stroke-width='2'/%3E%3Ccircle cx='260' cy='260' r='205' stroke-width='16'/%3E%3Ccircle cx='260' cy='260' r='150' stroke-width='2'/%3E%3Ccircle cx='260' cy='260' r='62' stroke-width='12'/%3E%3Ccircle cx='260' cy='260' r='18' stroke-width='2'/%3E%3C/svg%3E") no-repeat center/contain}
+section#compare::before{width:520px;height:520px;left:-190px;top:-140px}
+section#compare::after{width:660px;height:660px;right:-230px;bottom:-250px}
+#compare .wrap{position:relative;z-index:1}
+#compare h2{color:#fff}#compare .head p{color:#b3ab98}
+#compare .eyebrow{background:linear-gradient(90deg,#d5dbe7,#f4c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+#compare .cmp{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#compare .cmp th,#compare .cmp td{border-bottom-color:rgba(255,255,255,.08);color:#d6cfbb}
+#compare .cmp th[scope=row]{color:#fff}
+#compare .cmp thead th{background:rgba(255,255,255,.03);color:#b3ab98}
+#compare .cmp thead th:nth-child(2){color:#e1e7f1}
+#compare .cmp td:nth-child(2),#compare .cmp thead th:nth-child(2){background:linear-gradient(180deg,rgba(207,214,226,.15),rgba(207,214,226,.04))}
+#compare .cmp .gold{background:linear-gradient(180deg,rgba(245,184,48,.22),rgba(245,184,48,.05));box-shadow:inset 1px 0 0 rgba(245,184,48,.28),inset -1px 0 0 rgba(245,184,48,.28)}
+#compare .cmp thead th.gold{color:#f6c445}
+.med{display:block;margin:0 auto 6px;width:26px;height:26px}#compare .cmp .med{width:28px;height:28px}.med.s{color:#d3dae6}.med.g{color:#f2b929;filter:drop-shadow(0 0 8px rgba(245,184,48,.55))}
+#compare .cmp td:nth-child(2) i.y{background:rgba(34,197,94,.2);color:#4ade80}
+#compare .cmp td:nth-child(2) i.n{background:rgba(239,68,68,.2);color:#f87171}
+#compare .cmp .gold i.y{background:rgba(245,184,48,.24);color:#f6c445}
+#compare .cmp i.n{background:rgba(255,255,255,.06);color:#8b8472}
+#compare .cmp .pill{background:linear-gradient(135deg,#ffd76a,#e0a21c);color:#3a2600}
+#compare .cmp tfoot .btn{border:0;font-weight:700}
+#compare .cmp tfoot td:nth-child(2) .btn{background:linear-gradient(135deg,#eef1f7,#a9b4c6);color:#1b2433}
+#compare .cmp tfoot .gold .btn{background:linear-gradient(135deg,#ffd76a,#dc9a10);color:#3a2600;box-shadow:0 10px 26px rgba(224,162,28,.35)}
+.plan.silver{border-top:4px solid #b4bdcc}.plan.gold{border-top:4px solid #e3a81f}
+.plan.silver h3{background:linear-gradient(90deg,#667487,#a9b4c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.gold h3{background:linear-gradient(90deg,#b57600,#e8ae22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.silver .badge{background:rgba(160,172,190,.22);color:#5b697c}.plan.gold .badge{background:rgba(227,168,31,.2);color:#9a6400}
+.plan.silver .tabs span.on{background:linear-gradient(135deg,#e2e7f0,#a3afc2);color:#1b2433;border-color:transparent}
+.plan.gold .tabs span.on{background:linear-gradient(135deg,#f8cf55,#d99a12);color:#3a2600;border-color:transparent}
+.plan.silver .btn{background:linear-gradient(135deg,#e6ebf3,#a9b4c6);color:#1b2433;border-color:transparent}
+.plan.gold .btn{background:linear-gradient(135deg,#f8cf55,#d99a12);color:#3a2600;border-color:transparent;box-shadow:0 8px 20px rgba(217,154,18,.28)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .plan.silver .badge{color:#cdd5e2}:root:not([data-theme="light"]) .plan.gold .badge{color:#f0bf4a}}
+
+/* ---- "the hard way": compact storyboard reel ---- */
+section.story{padding:56px 0}
+.reel{list-style:none;margin:30px -8px -18px;padding:16px 8px 26px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel li{flex:1 0 210px;position:relative;scroll-snap-align:start;padding:30px 18px 20px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)}
+.reel li::before{content:"";position:absolute;top:-8px;inset-inline-start:16px;width:16px;height:16px;border-radius:50%;background:#0a0a0c;border:3px solid #f2c24a;box-shadow:0 0 0 5px rgba(242,194,74,.16);z-index:1}
+.reel li::after{content:"";position:absolute;top:-1px;inset-inline-start:32px;inset-inline-end:-30px;height:2px;background:linear-gradient(90deg,#f2c24a,rgba(242,194,74,.3))}
+[dir=rtl] .reel li::after{background:linear-gradient(270deg,#f2c24a,rgba(242,194,74,.3))}
+.reel li:last-child::after{display:none}
+.reel .yr{display:block;font-size:42px;font-weight:900;line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(242,194,74,.65);margin-bottom:10px}
+.reel small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f2c24a;font-weight:700;margin-bottom:4px}
+.reel h3{font-size:16px;margin:0 0 6px;color:#fff}
+.reel li p{font-size:13px;line-height:1.55;color:#b3ab98;margin:0}
+.reel li:last-child{background:linear-gradient(160deg,rgba(242,194,74,.3),rgba(242,194,74,.06));border-color:rgba(242,194,74,.55);box-shadow:0 12px 40px rgba(242,194,74,.2)}
+.reel li:last-child .yr{-webkit-text-stroke-color:#ffd978}
+[dir=rtl] .reel small{letter-spacing:0}
+@media(min-width:900px){.reel li{flex:1 1 0;min-width:0}}
+@media(hover:hover){.reel li{transition:transform .3s var(--ease),border-color .3s}.reel li:hover{transform:translateY(-4px);border-color:rgba(242,194,74,.55)}}
+@media(max-width:720px){
+section.story{padding:34px 0}
+.reel{margin:20px -24px 0;padding:16px 24px 8px;scroll-padding-inline:24px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+[dir=rtl] .reel{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
+.reel li{flex:0 0 72%}
+.reel .yr{font-size:38px}
+}
+@media(max-width:380px){.reel{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}}
+
+/* ---- phone: everything fully visible, no sideways swiping (except the two auto-sliding galleries) ---- */
+@media(max-width:720px){
+.ph.wide,.ph.tall{min-height:0}
+.wrap>.g3,.wrap>.g4,.wrap>.steps,.wrap>.plans{display:grid;overflow:visible;margin-inline:0;padding:0;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none;gap:14px}
+.wrap>.g3,.wrap>.steps,.wrap>.plans{grid-template-columns:1fr}
+.wrap>.g4{grid-template-columns:repeat(2,1fr);gap:12px}
+.wrap>.g3>*,.wrap>.g4>*,.wrap>.steps>*,.wrap>.plans>*{flex:none;width:auto;scroll-snap-align:none}
+#included .ph.wide{aspect-ratio:5/2}
+#champions .wrap>.g3{grid-template-columns:1fr 1fr;gap:12px}
+#champions .wrap>.g3>:last-child{grid-column:1/-1}
+#champions .wrap>.g3>:last-child .ph{aspect-ratio:16/9}
+#champions .wrap>.g3 h3{font-size:15px;margin-top:8px!important}#champions .wrap>.g3 p{font-size:12.5px}
+.step{padding:18px 18px}
+.prod{padding:12px}.prod h3{font-size:15px;margin-top:8px!important}.prod p{font-size:12.5px}.prod .btn{padding:10px 6px;font-size:13px}
+/* the hard way: 2-column grid, last card full width */
+.reel{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;overflow:visible;margin:18px 0 0;padding:14px 0 0;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none}
+[dir=rtl] .reel{-webkit-mask-image:none;mask-image:none}
+.reel li{flex:none;padding:26px 12px 14px}
+.reel li::after{display:none}
+.reel li:last-child{grid-column:1/-1}
+.reel .yr{font-size:30px;margin-bottom:8px}
+.reel h3{font-size:14.5px}.reel li p{font-size:12.5px}
+}
+
+/* ---- light / dark switch ---- */
+.theme-btn{border:0;background:none;padding:0;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.theme-btn .trk{position:relative;display:block;width:56px;height:30px;border-radius:999px;background:linear-gradient(135deg,#8fd0ff,#e9f5ff);border:1px solid rgba(60,42,0,.1);box-shadow:inset 0 1px 3px rgba(60,42,0,.14);transition:background .5s var(--ease),border-color .4s}
+.theme-btn .trk::before{content:"";position:absolute;left:12px;top:9px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:9px 7px 0 #fff,17px -2px 0 rgba(255,255,255,.75),24px 8px 0 rgba(255,255,255,.6);opacity:0;transition:opacity .5s}
+.theme-btn .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ffd45e,#ff9a1a);box-shadow:0 2px 8px rgba(255,154,26,.6);transition:transform .55s var(--ease),background .5s,box-shadow .5s}
+.theme-btn svg{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;transition:opacity .35s,transform .6s var(--ease)}
+.theme-btn .moon{opacity:0;transform:rotate(-90deg) scale(.5)}
+.theme-btn:hover .knob{transform:scale(1.08)}.theme-btn:active .knob{transform:scale(.94)}
+.theme-btn[aria-checked=true] .trk{background:linear-gradient(135deg,#0a0a0c,#3b3115);border-color:rgba(255,255,255,.16)}
+.theme-btn[aria-checked=true] .trk::before{opacity:1}
+.theme-btn[aria-checked=true] .knob{transform:translateX(26px);background:linear-gradient(135deg,#f1f4fb,#b3ab98);box-shadow:0 2px 8px rgba(242,194,74,.45)}
+.theme-btn[aria-checked=true]:hover .knob{transform:translateX(26px) scale(1.08)}
+.theme-btn[aria-checked=true] .sun{opacity:0;transform:rotate(90deg) scale(.5)}
+.theme-btn[aria-checked=true] .moon{opacity:1;transform:none}
+[dir=rtl] .theme-btn .knob{left:auto;right:3px}[dir=rtl] .theme-btn[aria-checked=true] .knob,[dir=rtl] .theme-btn[aria-checked=true]:hover .knob{transform:translateX(-26px)}
+[dir=rtl] .theme-btn .trk::before{left:auto;right:12px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .plan.silver h3{background-image:linear-gradient(90deg,#b9c3d3,#f1f4f9)}:root:not([data-theme="light"]) .plan.gold h3{background-image:linear-gradient(90deg,#e8b53a,#ffd978)}}
+:root[data-theme="dark"] .plan.silver h3{background-image:linear-gradient(90deg,#b9c3d3,#f1f4f9)}:root[data-theme="dark"] .plan.gold h3{background-image:linear-gradient(90deg,#e8b53a,#ffd978)}
+/* manual dark = same as system dark */
+:root[data-theme="dark"]{--bg:#0a0a0c;--alt:#111114;--surface:#17171b;--text:#f5efe2;--muted:#a9a190;--line:#2c2a22;--accent:#f2c24a;--accent-2:#f2c24a;--on-accent:#1a1200;--ph1:#1c1c21;--ph2:#25252b;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.4),0 16px 36px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .bar{color:#0a0a0c}
+:root[data-theme="dark"] footer{background:#050505}
+:root[data-theme="dark"] .plan.silver .badge{color:#cdd5e2}
+:root[data-theme="dark"] .plan.gold .badge{color:#f0bf4a}
+
+/* ---- creative section backgrounds (pattern colour follows the theme) ---- */
+section#story,section#chat,section#team,section#how-it-works{position:relative;isolation:isolate;overflow:hidden}
+section#story>.wrap,section#chat>.wrap,section#team>.wrap,section#how-it-works>.wrap{position:relative}
+section#story::before,section#chat::before,section#team::before,section#how-it-works::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-repeat:repeat;mask-repeat:repeat}
+/* How it works: running-track lanes = your route to the first workout */
+section#how-it-works{background:radial-gradient(700px 360px at 100% 100%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),var(--bg)!important}
+section#how-it-works::before{background:var(--accent);opacity:.12;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' viewBox='0 0 1000 560'%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Crect x='10' y='10' width='980' height='540' rx='270'/%3E%3Crect x='50' y='50' width='900' height='460' rx='230'/%3E%3Crect x='90' y='90' width='820' height='380' rx='190'/%3E%3Crect x='130' y='130' width='740' height='300' rx='150'/%3E%3Crect x='170' y='170' width='660' height='220' rx='110'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' viewBox='0 0 1000 560'%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Crect x='10' y='10' width='980' height='540' rx='270'/%3E%3Crect x='50' y='50' width='900' height='460' rx='230'/%3E%3Crect x='90' y='90' width='820' height='380' rx='190'/%3E%3Crect x='130' y='130' width='740' height='300' rx='150'/%3E%3Crect x='170' y='170' width='660' height='220' rx='110'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:1000px 560px;mask-size:1000px 560px;-webkit-mask-position:right -240px center;mask-position:right -240px center}
+[dir=rtl] section#how-it-works::before{-webkit-mask-position:left -240px center;mask-position:left -240px center}
+@media(max-width:720px){section#how-it-works::before{-webkit-mask-size:760px 426px;mask-size:760px 426px;-webkit-mask-position:right -300px bottom -120px;mask-position:right -300px bottom -120px}}
+
+/* ---- Who is Bavly: spotlight stage (dark, gold light, receding gym-floor grid, outlined name) ---- */
+section#story{background:radial-gradient(560px 430px at 50% -10%,rgba(255,196,84,.30),transparent 72%),radial-gradient(420px 300px at 8% 100%,rgba(242,194,74,.14),transparent 70%),linear-gradient(180deg,#0b0b12,#13131d 60%,#09090f);color:#f1ebdc}
+section#story::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-30px;height:44%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,196,84,.34) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(255,196,84,.34) 1px,transparent 1px) 0 0/64px 100%;transform:perspective(380px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+section#story h2{color:#fff}section#story p{color:#b9b2a0}section#story .eyebrow{color:#f2c24a}
+section#story .ph{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-color:rgba(255,255,255,.14);color:#b0a995;box-shadow:0 0 0 1px rgba(242,194,74,.35),0 30px 80px rgba(0,0,0,.55)}
+section#story .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none}
+section#story .card b{color:#fff}section#story .note{color:#b0a995}
+/* From the chat: night-mode chat wallpaper with fitness doodles + WhatsApp-green glow */
+section#chat{background:radial-gradient(560px 320px at 100% 0%,rgba(242,194,74,.22),transparent 70%),radial-gradient(520px 300px at 0% 100%,rgba(242,194,74,.12),transparent 70%),linear-gradient(180deg,#0a0a0c,#111008);color:#f1ebdc}
+section#chat::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f2c24a' stroke-opacity='.17' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath transform='translate%2818 20%29 scale%282.3%29 rotate%28-12 12 12%29' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3Cpath transform='translate%28150 40%29 scale%281.5%29 rotate%2814 12 12%29' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3Cpath transform='translate%2864 140%29 scale%281.7%29 rotate%288 12 12%29' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3Cpath transform='translate%28168 150%29 scale%282.1%29 rotate%28-10 12 12%29' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 240px repeat}
+section#chat h2,section#chat h3{color:#fff}section#chat p{color:#b9b2a0}section#chat .eyebrow{color:#f2c24a}
+section#chat .ph{background:linear-gradient(135deg,rgba(24,21,14,.92),rgba(18,16,10,.92));border-color:rgba(255,255,255,.13);color:#a8a18e}
+@media(max-width:720px){section#chat::before{background-size:180px 180px}}
+
+/* ---- WhatsApp logo on the buttons ---- */
+.wa{display:inline-flex;align-items:center;gap:9px}
+.wa .wai,.mbar .wa-b .wai{width:22px;height:22px;flex:none}
+.mbar .wa-b{display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ---- GOLD & BLACK (dark) / GOLD & WHITE (light) ---- */
+.btn{background:linear-gradient(135deg,#f6cf5a,#d99a12);border-color:transparent;color:#1a1200}
+.btn:hover{box-shadow:0 10px 24px rgba(217,154,18,.38)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+.prog{background:linear-gradient(90deg,#f6cf5a,#d99a12)}
+.prod .tag,.tabs span.on,.cmp .pill{background:linear-gradient(135deg,#f6cf5a,#d99a12);color:#1a1200;border-color:transparent}
+.bar{background:linear-gradient(90deg,#f6cf5a,#d99a12);color:#1a1200}
+.bar a{color:#1a1200}
+.hero{background:radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
+.lang-btn,.icon-btn{border-color:var(--line)}
+/* light-mode versions of the always-dark sections */
+:root[data-theme="light"] section#story{background:radial-gradient(560px 430px at 50% -10%,rgba(242,194,74,.40),transparent 72%),radial-gradient(420px 300px at 8% 100%,rgba(242,194,74,.18),transparent 70%),linear-gradient(180deg,#fffdf7,#f8f1de);color:#1b1608}
+:root[data-theme="light"] section#story::after{background:linear-gradient(rgba(168,116,0,.30) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(168,116,0,.30) 1px,transparent 1px) 0 0/64px 100%}
+:root[data-theme="light"] section#story h2{color:#1b1608}
+:root[data-theme="light"] section#story p{color:#5d5543}
+:root[data-theme="light"] section#story .eyebrow{color:#a87400}
+:root[data-theme="light"] section#story .ph{background:linear-gradient(135deg,#fff,#f3ead2);border-color:#eadfc4;color:#6a6150;box-shadow:0 0 0 1px rgba(200,146,11,.45),0 24px 60px rgba(120,90,10,.2)}
+:root[data-theme="light"] section#story .card{background:#fff;border-color:#eadfc4}
+:root[data-theme="light"] section#story .card b{color:#1b1608}
+:root[data-theme="light"] section#story .note{color:#6a6150}
+:root[data-theme="light"] section.story{background:radial-gradient(700px 360px at 0% 0%,rgba(242,194,74,.30),transparent 70%),#fbf5e3!important;color:#1b1608}
+:root[data-theme="light"] section.story h2{color:#1b1608}
+:root[data-theme="light"] section.story h3{color:#1b1608}
+:root[data-theme="light"] section.story p{color:#5d5543}
+:root[data-theme="light"] section.story .eyebrow{color:#a87400}
+:root[data-theme="light"] .reel li{background:#fff;border-color:#eadfc4;box-shadow:0 8px 24px rgba(120,90,10,.08)}
+:root[data-theme="light"] .reel li::before{background:#fffdf7;border-color:#c8920b;box-shadow:0 0 0 5px rgba(242,194,74,.25)}
+:root[data-theme="light"] .reel li::after{background:linear-gradient(90deg,#c8920b,rgba(200,146,11,.3))}
+:root[data-theme="light"] .reel h3{color:#1b1608}
+:root[data-theme="light"] .reel li p{color:#5d5543}
+:root[data-theme="light"] .reel small{color:#a87400}
+:root[data-theme="light"] .reel .yr{-webkit-text-stroke-color:rgba(168,116,0,.75)}
+:root[data-theme="light"] .reel li:last-child{background:linear-gradient(160deg,rgba(242,194,74,.45),rgba(242,194,74,.12));border-color:rgba(200,146,11,.65);box-shadow:0 12px 40px rgba(200,146,11,.25)}
+:root[data-theme="light"] .reel li:last-child .yr{-webkit-text-stroke-color:#8a5d00}
+:root[data-theme="light"] section#compare{background:radial-gradient(700px 380px at 95% 0%,rgba(242,194,74,.34),transparent 62%),radial-gradient(700px 380px at 5% 0%,rgba(160,170,190,.28),transparent 62%),repeating-linear-gradient(135deg,rgba(168,116,0,.05) 0 2px,transparent 2px 24px),#fffaf0!important;color:#1b1608}
+:root[data-theme="light"] section#compare::before{filter:invert(1);opacity:.7}
+:root[data-theme="light"] section#compare::after{filter:invert(1);opacity:.7}
+:root[data-theme="light"] #compare h2{color:#1b1608}
+:root[data-theme="light"] #compare .head p{color:#5d5543}
+:root[data-theme="light"] #compare .eyebrow{background:linear-gradient(90deg,#8a93a6,#a87400);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] #compare .cmp{background:#fff;border-color:#eadfc4;box-shadow:0 20px 50px rgba(120,90,10,.16)}
+:root[data-theme="light"] #compare .cmp th{border-bottom-color:#efe6cf}
+:root[data-theme="light"] #compare .cmp td{border-bottom-color:#efe6cf;color:#4d4637}
+:root[data-theme="light"] #compare .cmp th[scope=row]{color:#1b1608}
+:root[data-theme="light"] #compare .cmp thead th{background:#faf4e3;color:#6a6150}
+:root[data-theme="light"] #compare .cmp thead th:nth-child(2){color:#5b6679}
+:root[data-theme="light"] #compare .cmp td:nth-child(2){background:linear-gradient(180deg,rgba(160,170,190,.22),rgba(160,170,190,.07))}
+:root[data-theme="light"] #compare .cmp thead th:nth-child(2){background:linear-gradient(180deg,rgba(160,170,190,.28),rgba(160,170,190,.1))}
+:root[data-theme="light"] #compare .cmp .gold{background:linear-gradient(180deg,rgba(242,194,74,.34),rgba(242,194,74,.1))}
+:root[data-theme="light"] #compare .cmp thead th.gold{color:#8a5d00}
+:root[data-theme="light"] .med.s{color:#8a93a6}
+:root[data-theme="light"] .med.g{color:#c8920b}
+:root[data-theme="light"] #compare .cmp td:nth-child(2) i.y{background:rgba(22,163,74,.15);color:#16a34a}
+:root[data-theme="light"] #compare .cmp td:nth-child(2) i.n{background:rgba(220,38,38,.12);color:#dc2626}
+:root[data-theme="light"] #compare .cmp .gold i.y{background:rgba(200,146,11,.22);color:#a87400}
+:root[data-theme="light"] #compare .cmp i.n{background:rgba(60,42,0,.07);color:#8a8472}
+:root[data-theme="light"] section#chat{background:radial-gradient(560px 320px at 100% 0%,rgba(242,194,74,.38),transparent 70%),radial-gradient(520px 300px at 0% 100%,rgba(242,194,74,.2),transparent 70%),linear-gradient(180deg,#fffdf7,#f8f1de);color:#1b1608}
+:root[data-theme="light"] section#chat::before{filter:brightness(.6) saturate(1.4)}
+:root[data-theme="light"] section#chat h2{color:#1b1608}
+:root[data-theme="light"] section#chat h3{color:#1b1608}
+:root[data-theme="light"] section#chat p{color:#5d5543}
+:root[data-theme="light"] section#chat .eyebrow{color:#a87400}
+:root[data-theme="light"] section#chat .ph{background:linear-gradient(135deg,#fff,#f5ecd3);border-color:#eadfc4;color:#6a6150}
+:root[data-theme="light"] .cta-panel{background:linear-gradient(135deg,#f6cf5a,#d99a12);color:#1a1200;box-shadow:0 24px 60px rgba(168,116,0,.3)}
+:root[data-theme="light"] .cta-panel h3{color:#1a1200}
+:root[data-theme="light"] .cta-panel p{color:#3d2f08}
+:root[data-theme="light"] .cta-panel .btn{background:#14110a;color:#f6cf5a;border-color:#14110a}
+:root[data-theme="light"] .cta-panel .btn.ghost{background:transparent;color:#1a1200;border-color:rgba(26,18,0,.5)}
+:root[data-theme="light"] .trust{color:#3d2f08}
+:root[data-theme="light"] footer{background:#f3ead2;color:#3d3520}
+:root[data-theme="light"] footer p{color:#6a6150}
+:root[data-theme="light"] footer .note{color:#6a6150}
+:root[data-theme="light"] footer strong{color:#1b1608}
+:root[data-theme="light"] footer a{color:#6a6150}
+:root[data-theme="light"] footer a:hover{color:#1b1608}
+:root[data-theme="light"] .news input{background:#fff;border-color:#eadfc4;color:#1b1608}
+:root[data-theme="light"] .news button{background:#14110a;color:#f6cf5a}
+@media(prefers-color-scheme:light){
+:root:not([data-theme="dark"]) section#story{background:radial-gradient(560px 430px at 50% -10%,rgba(242,194,74,.40),transparent 72%),radial-gradient(420px 300px at 8% 100%,rgba(242,194,74,.18),transparent 70%),linear-gradient(180deg,#fffdf7,#f8f1de);color:#1b1608}
+:root:not([data-theme="dark"]) section#story::after{background:linear-gradient(rgba(168,116,0,.30) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(168,116,0,.30) 1px,transparent 1px) 0 0/64px 100%}
+:root:not([data-theme="dark"]) section#story h2{color:#1b1608}
+:root:not([data-theme="dark"]) section#story p{color:#5d5543}
+:root:not([data-theme="dark"]) section#story .eyebrow{color:#a87400}
+:root:not([data-theme="dark"]) section#story .ph{background:linear-gradient(135deg,#fff,#f3ead2);border-color:#eadfc4;color:#6a6150;box-shadow:0 0 0 1px rgba(200,146,11,.45),0 24px 60px rgba(120,90,10,.2)}
+:root:not([data-theme="dark"]) section#story .card{background:#fff;border-color:#eadfc4}
+:root:not([data-theme="dark"]) section#story .card b{color:#1b1608}
+:root:not([data-theme="dark"]) section#story .note{color:#6a6150}
+:root:not([data-theme="dark"]) section.story{background:radial-gradient(700px 360px at 0% 0%,rgba(242,194,74,.30),transparent 70%),#fbf5e3!important;color:#1b1608}
+:root:not([data-theme="dark"]) section.story h2{color:#1b1608}
+:root:not([data-theme="dark"]) section.story h3{color:#1b1608}
+:root:not([data-theme="dark"]) section.story p{color:#5d5543}
+:root:not([data-theme="dark"]) section.story .eyebrow{color:#a87400}
+:root:not([data-theme="dark"]) .reel li{background:#fff;border-color:#eadfc4;box-shadow:0 8px 24px rgba(120,90,10,.08)}
+:root:not([data-theme="dark"]) .reel li::before{background:#fffdf7;border-color:#c8920b;box-shadow:0 0 0 5px rgba(242,194,74,.25)}
+:root:not([data-theme="dark"]) .reel li::after{background:linear-gradient(90deg,#c8920b,rgba(200,146,11,.3))}
+:root:not([data-theme="dark"]) .reel h3{color:#1b1608}
+:root:not([data-theme="dark"]) .reel li p{color:#5d5543}
+:root:not([data-theme="dark"]) .reel small{color:#a87400}
+:root:not([data-theme="dark"]) .reel .yr{-webkit-text-stroke-color:rgba(168,116,0,.75)}
+:root:not([data-theme="dark"]) .reel li:last-child{background:linear-gradient(160deg,rgba(242,194,74,.45),rgba(242,194,74,.12));border-color:rgba(200,146,11,.65);box-shadow:0 12px 40px rgba(200,146,11,.25)}
+:root:not([data-theme="dark"]) .reel li:last-child .yr{-webkit-text-stroke-color:#8a5d00}
+:root:not([data-theme="dark"]) section#compare{background:radial-gradient(700px 380px at 95% 0%,rgba(242,194,74,.34),transparent 62%),radial-gradient(700px 380px at 5% 0%,rgba(160,170,190,.28),transparent 62%),repeating-linear-gradient(135deg,rgba(168,116,0,.05) 0 2px,transparent 2px 24px),#fffaf0!important;color:#1b1608}
+:root:not([data-theme="dark"]) section#compare::before{filter:invert(1);opacity:.7}
+:root:not([data-theme="dark"]) section#compare::after{filter:invert(1);opacity:.7}
+:root:not([data-theme="dark"]) #compare h2{color:#1b1608}
+:root:not([data-theme="dark"]) #compare .head p{color:#5d5543}
+:root:not([data-theme="dark"]) #compare .eyebrow{background:linear-gradient(90deg,#8a93a6,#a87400);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root:not([data-theme="dark"]) #compare .cmp{background:#fff;border-color:#eadfc4;box-shadow:0 20px 50px rgba(120,90,10,.16)}
+:root:not([data-theme="dark"]) #compare .cmp th{border-bottom-color:#efe6cf}
+:root:not([data-theme="dark"]) #compare .cmp td{border-bottom-color:#efe6cf;color:#4d4637}
+:root:not([data-theme="dark"]) #compare .cmp th[scope=row]{color:#1b1608}
+:root:not([data-theme="dark"]) #compare .cmp thead th{background:#faf4e3;color:#6a6150}
+:root:not([data-theme="dark"]) #compare .cmp thead th:nth-child(2){color:#5b6679}
+:root:not([data-theme="dark"]) #compare .cmp td:nth-child(2){background:linear-gradient(180deg,rgba(160,170,190,.22),rgba(160,170,190,.07))}
+:root:not([data-theme="dark"]) #compare .cmp thead th:nth-child(2){background:linear-gradient(180deg,rgba(160,170,190,.28),rgba(160,170,190,.1))}
+:root:not([data-theme="dark"]) #compare .cmp .gold{background:linear-gradient(180deg,rgba(242,194,74,.34),rgba(242,194,74,.1))}
+:root:not([data-theme="dark"]) #compare .cmp thead th.gold{color:#8a5d00}
+:root:not([data-theme="dark"]) .med.s{color:#8a93a6}
+:root:not([data-theme="dark"]) .med.g{color:#c8920b}
+:root:not([data-theme="dark"]) #compare .cmp td:nth-child(2) i.y{background:rgba(22,163,74,.15);color:#16a34a}
+:root:not([data-theme="dark"]) #compare .cmp td:nth-child(2) i.n{background:rgba(220,38,38,.12);color:#dc2626}
+:root:not([data-theme="dark"]) #compare .cmp .gold i.y{background:rgba(200,146,11,.22);color:#a87400}
+:root:not([data-theme="dark"]) #compare .cmp i.n{background:rgba(60,42,0,.07);color:#8a8472}
+:root:not([data-theme="dark"]) section#chat{background:radial-gradient(560px 320px at 100% 0%,rgba(242,194,74,.38),transparent 70%),radial-gradient(520px 300px at 0% 100%,rgba(242,194,74,.2),transparent 70%),linear-gradient(180deg,#fffdf7,#f8f1de);color:#1b1608}
+:root:not([data-theme="dark"]) section#chat::before{filter:brightness(.6) saturate(1.4)}
+:root:not([data-theme="dark"]) section#chat h2{color:#1b1608}
+:root:not([data-theme="dark"]) section#chat h3{color:#1b1608}
+:root:not([data-theme="dark"]) section#chat p{color:#5d5543}
+:root:not([data-theme="dark"]) section#chat .eyebrow{color:#a87400}
+:root:not([data-theme="dark"]) section#chat .ph{background:linear-gradient(135deg,#fff,#f5ecd3);border-color:#eadfc4;color:#6a6150}
+:root:not([data-theme="dark"]) .cta-panel{background:linear-gradient(135deg,#f6cf5a,#d99a12);color:#1a1200;box-shadow:0 24px 60px rgba(168,116,0,.3)}
+:root:not([data-theme="dark"]) .cta-panel h3{color:#1a1200}
+:root:not([data-theme="dark"]) .cta-panel p{color:#3d2f08}
+:root:not([data-theme="dark"]) .cta-panel .btn{background:#14110a;color:#f6cf5a;border-color:#14110a}
+:root:not([data-theme="dark"]) .cta-panel .btn.ghost{background:transparent;color:#1a1200;border-color:rgba(26,18,0,.5)}
+:root:not([data-theme="dark"]) .trust{color:#3d2f08}
+:root:not([data-theme="dark"]) footer{background:#f3ead2;color:#3d3520}
+:root:not([data-theme="dark"]) footer p{color:#6a6150}
+:root:not([data-theme="dark"]) footer .note{color:#6a6150}
+:root:not([data-theme="dark"]) footer strong{color:#1b1608}
+:root:not([data-theme="dark"]) footer a{color:#6a6150}
+:root:not([data-theme="dark"]) footer a:hover{color:#1b1608}
+:root:not([data-theme="dark"]) .news input{background:#fff;border-color:#eadfc4;color:#1b1608}
+:root:not([data-theme="dark"]) .news button{background:#14110a;color:#f6cf5a}
+}
+
+
+.fit-gold{background:linear-gradient(135deg,#f6cf5a,#c8920b);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+
+<div class="bar">Sale — 25% off all plans · <a href="#plans">Claim the offer</a></div>
+<header class="nav"><div class="wrap"><span class="logo-box">BAVLY <span class="fit-gold">FIT</span></span>
+<nav id="mainnav"><a href="#story">Coach Bavly</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#team">Your team</a><a href="#faq">FAQ</a><a href="#programs">Programs</a></nav>
+<button class="theme-btn" id="theme" type="button" role="switch" aria-checked="false" aria-label="Switch between light and dark mode"><span class="trk"><span class="knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="#4f5f93" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></span></span></button><button class="icon-btn lang-btn" id="lang" type="button" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span id="langt">العربية</span></button><a class="btn" href="#plans">BE FIT NOW</a></div><div class="prog" aria-hidden="true"></div></header>
+
+<section class="hero" style="border-top:0"><div class="wrap grid g2">
+<div><p class="eyebrow">BAVLY FIT · Coached by Bavly</p>
+<h1>Real change. Built around your life.</h1>
+<p>A custom training plan, a nutrition plan built around your food and budget, and direct coaching support. Everything you need to change, in one place.</p>
+<p><a class="btn" href="#plans">Join BAVLY FIT</a> &nbsp; <a class="btn ghost" href="#coach-video" id="wbtn">▶ Watch video</a></p>
+<div class="grid g3" style="margin-top:28px">
+<div class="stat"><b data-count="2000" data-suf="+">2,000+</b><span>New members / month</span></div>
+<div class="stat"><b data-count="4" data-suf="+">4+</b><span>Years coaching</span></div>
+<div class="stat"><b data-count="3" data-suf="">3</b><span>International certificates</span></div></div></div>
+<div class="ph tall">Hero photo — coach mid-session</div></div></section>
+
+<section id="coach-video"><div class="wrap"><p class="eyebrow">See your coach in action</p>
+<h2>Real training. Real intensity. No staged shots.</h2><div class="ph wide">Intro video — 60 seconds of a live session</div></div></section>
+
+<section id="story"><div class="wrap grid g2"><div class="ph tall">Portrait — Coach Bavly</div>
+<div><p class="eyebrow">Who is Coach Bavly</p><h2>The coach. The mentor. The big brother.</h2>
+<p>Nicknamed “stick” as a skinny kid, I was humiliated by my best friend in front of everyone and promised myself: never again.</p>
+<p>After a year of training in secret and earning three international certifications, I have helped more than 20,000 people change their bodies and their confidence.</p>
+<div class="grid g3 certs" style="gap:12px;margin:20px 0">
+<div class="card" style="padding:16px;text-align:center"><b>[Certificate 1]</b><br><span class="note">[Awarding body · year]</span></div>
+<div class="card" style="padding:16px;text-align:center"><b>[Certificate 2]</b><br><span class="note">[Awarding body · year]</span></div>
+<div class="card" style="padding:16px;text-align:center"><b>[Certificate 3]</b><br><span class="note">[Awarding body · year]</span></div></div></div></div></section>
+
+<section class="story"><div class="wrap"><p class="eyebrow">The hard way</p><h2>It wasn’t a glow-up. It was a grind.</h2>
+<p>Every plan we write comes from someone who failed first. This is how BAVLY FIT really started.</p>
+<ol class="reel">
+<li><span class="yr">2022</span><div><small>Chapter 01</small><h3>The Stick</h3><p>They called me “stick”: skinny, quiet, an easy target. Then my best friend pointed at my arms and the whole group laughed. I walked home alone.</p></div></li>
+<li><span class="yr">2024</span><div><small>Chapter 02</small><h3>Day one</h3><p>I walked into a gym with shaking hands and lifted an empty bar. A man twice my size smirked. I went back the next morning at 5 a.m. anyway.</p></div></li>
+<li><span class="yr">2025</span><div><small>Chapter 03</small><h3>One year of nothing</h3><p>I ate more, trained harder and changed almost nothing. One night I wrote “I’m done” in my notes app. By morning I had deleted it.</p></div></li>
+<li><span class="yr">2027</span><div><small>Chapter 04</small><h3>The turning point</h3><p>I finally learned how to eat, progress and recover. The scale moved, and so did I. I qualified as a coach to help people who felt invisible too.</p></div></li>
+<li><span class="yr">2029</span><div><small>Chapter 05</small><h3>The kid who stayed</h3><p>Members in 20+ countries, a team that answers fast and a promise: nobody trains alone.</p></div></li></ol></div></section>
+
+<section id="results"><div class="wrap"><p class="eyebrow">Real clients</p><h2>The proof is in the progress.</h2>
+<p>Explore the journeys of clients who committed to the process. Sharing is always optional: faces can be blurred on request.</p>
+<div class="car" id="car1"><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 1 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 2 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 3 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 4 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 5 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 6 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 7 · [duration] · [result]</p></div><div class="card" style="padding:12px"><div class="ba"><div class="ph tall">Before</div><div class="ph tall">After</div></div><p class="note" style="margin:10px 0 0">Client 8 · [duration] · [result]</p></div></div>
+
+<p class="note" style="margin-top:16px">Results not typical. Outcomes depend on your starting point, consistency and adherence.</p></div></section>
+
+<section id="champions"><div class="wrap"><p class="eyebrow">What our champions say</p><h2>From people who did the work.</h2>
+<div class="grid g3">
+<div><div class="ph tall">Video — Sara</div><h3 style="margin-top:12px">Sara</h3><p>Nurse · 36 · Silver plan</p></div>
+<div><div class="ph tall">Video — Hamza</div><h3 style="margin-top:12px">Hamza</h3><p>Engineer · 28 · Gold plan</p></div>
+<div><div class="ph tall">Video — Dina</div><h3 style="margin-top:12px">Dina</h3><p>Teacher · 44 · Silver plan</p></div></div>
+</div></section>
+
+<section id="chat"><div class="wrap"><p class="eyebrow">Straight from the chat</p>
+<div class="car" id="car2"><div><div class="ph tall">Client chat screenshot 1</div></div><div><div class="ph tall">Client chat screenshot 2</div></div><div><div class="ph tall">Client chat screenshot 3</div></div><div><div class="ph tall">Client chat screenshot 4</div></div><div><div class="ph tall">Client chat screenshot 5</div></div><div><div class="ph tall">Client chat screenshot 6</div></div></div>
+</div></section>
+
+<section id="included"><div class="wrap"><p class="eyebrow">Every package includes</p><h2>Comprehensive features in every coaching package.</h2>
+<div class="grid g3">
+<div class="card"><div class="ph wide">Workout plan preview</div><h3 style="margin-top:16px">Workout plan</h3><p style="margin:0">A custom training programme built around your experience, schedule and goals, with a video tutorial for every exercise.</p></div>
+<div class="card"><div class="ph wide">Diet plan preview</div><h3 style="margin-top:16px">Diet plan</h3><p style="margin:0">Science-based nutrition with precise macros, matched to your lifestyle and budget, with flexible food swaps.</p></div>
+<div class="card"><div class="ph wide">Follow-up preview</div><h3 style="margin-top:16px">Follow-up</h3><p style="margin:0">Scheduled check-ins, progress tracking and direct coach access so you stay on track.</p></div>
+</div></div></section>
+
+<section id="plans"><div class="wrap"><p class="eyebrow">Join BAVLY FIT</p><h2>Choose the plan that suits you.</h2>
+<p>Both plans include custom training and nutrition. The difference is how closely we follow you.</p>
+<div class="grid g2 plans"><div class="card plan silver" data-prices="600:800,1800:2400,3600:4800,7200:9600" data-bonus="1 extra month FREE (2 months access)|1 extra month FREE (4 months access)||"><span class="badge">Sale offer</span><h3>Silver Plan</h3><p>Weekly follow-up</p>
+<div class="tabs"><span>1 Month + 1 Free</span><span>3 Months + 1 Free</span><span>6 Months</span><span>12 Months</span></div>
+<p class="bonus"></p>
+<div class="price"><b></b><s class="was"></s> <small>one-off</small></div><p class="note"><span class="save"></span> vs the regular price</p>
+<ul><li>Custom training and nutrition plans</li><li>A fixed weekly check-in day to review progress and questions</li><li>Progress evaluation and programme adjustments</li><li>Plan built and followed by a specialist team under the coach</li><li>Messaging available on your check-in day</li></ul><a class="btn" href="https://wa.me/0000000000?text=Hello%21%20I%27m%20interested%20in%20the%20Silver%20plan." target="_blank" rel="noopener">Get started ↗</a>
+<p class="note" style="margin-top:12px">Secure checkout · upload your receipt to begin.</p></div><div class="card plan gold" data-prices="1080:1440,3240:4320,6480:8640,12960:17280" data-bonus="|||"><span class="badge">Most popular</span><h3>Gold Plan</h3><p>Daily follow-up</p>
+<div class="tabs"><span>1 Month</span><span>3 Months</span><span>6 Months</span><span>12 Months</span></div>
+<p class="bonus"></p>
+<div class="price"><b></b><s class="was"></s> <small>one-off</small></div><p class="note"><span class="save"></span> vs the regular price</p>
+<ul><li>Custom training and nutrition plans</li><li>Daily messaging with the coach for questions and support</li><li>Exercise performance monitoring and video reviews</li><li>Technique corrections and coaching feedback</li><li>Direct, consistent coaching throughout</li><li>Direct phone calls</li><li>Direct video calls</li><li>Monthly in-person training session (optional)</li><li>Plans adapted to any injuries or health conditions</li></ul><a class="btn" href="https://wa.me/0000000000?text=Hello%21%20I%27m%20interested%20in%20the%20Gold%20plan." target="_blank" rel="noopener">Get started ↗</a>
+<p class="note" style="margin-top:12px">Secure checkout · upload your receipt to begin.</p></div></div></div></section>
+
+<section id="compare"><div class="wrap"><div class="head"><p class="eyebrow">Side by side</p><h2>Package comparison.</h2><p>A transparent feature-by-feature comparison across both coaching plans.</p></div>
+<div class="cmp"><table><thead><tr><th scope="col">Features</th><th scope="col"><svg class="med s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2l3 6h4l3-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="15" r="6.5" fill="currentColor"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#0b1020" opacity=".55"/></svg><span>Silver</span></th><th scope="col" class="gold"><svg class="med g" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2l3 6h4l3-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="15" r="6.5" fill="currentColor"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#0b1020" opacity=".55"/></svg><span>Gold</span></th></tr></thead>
+<tbody><tr><th scope="row">Custom training plan by Captain Bavly</th><td><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Custom nutrition plan</th><td><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Check-ins &amp; follow-up</th><td>Weekly</td><td class="gold">Daily</td></tr><tr><th scope="row">Messaging with the coach</th><td>On check-in day</td><td class="gold">Every day</td></tr><tr><th scope="row">Response time</th><td>Within 24 hours</td><td class="gold"><span class="pill">Priority</span></td></tr><tr><th scope="row">Progress evaluation &amp; programme adjustments</th><td><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Exercise performance monitoring &amp; video reviews</th><td><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Technique corrections &amp; coaching feedback</th><td><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Plans adapted to injuries or health conditions</th><td><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Free bonus month (1 &amp; 3 month plans)</th><td><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td><td class="gold"><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td></tr><tr><th scope="row">Direct phone calls</th><td><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Direct video calls</th><td><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Monthly in-person training session (optional)</th><td><i class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Not included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Plan delivered within 1–3 days</th><td><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td><td class="gold"><i class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="sr">Included</span></i></td></tr><tr><th scope="row">Starting price</th><td>From 600 EGP</td><td class="gold">From 1,080 EGP</td></tr></tbody>
+<tfoot><tr><td></td><td><a class="btn ghost" data-wp="Silver Plan" href="#" target="_blank" rel="noopener">Choose Silver</a></td><td class="gold"><a class="btn" data-wp="Gold Plan" href="#" target="_blank" rel="noopener">Choose Gold</a></td></tr></tfoot></table></div></div></section>
+
+<section id="team"><div class="wrap"><p class="eyebrow">Your team</p><h2>What you get from day one.</h2>
+<p>Three people follow you on WhatsApp every working day, for one price.</p>
+<div class="grid g3">
+<div class="card"><h3>Nutritionist</h3><p style="margin:0">Adjusts your meal plan every two weeks and answers food, restaurant and supplement questions the same day.</p></div>
+<div class="card"><h3>Coach</h3><p style="margin:0">Follows your training, progresses your weights gradually and swaps movements around an injury or trip.</p></div>
+<div class="card"><h3>Support lead</h3><p style="margin:0">Tracks your consistency, reaches out when you stall and handles everything outside training and food.</p></div></div>
+<p style="margin-top:20px">On the Gold plan, tell us about any injury or health condition and your plan is adapted to it. Your plan arrives within 1–3 days.</p></div></section>
+
+<section id="programs"><div class="wrap"><p class="eyebrow">BAVLY FIT Splits</p><h2>Transform your physique with BAVLY FIT Splits.</h2>
+<p>Instant access to premium self-guided training programmes. No subscription, no waiting.</p>
+<div class="grid g4"><div class="card prod"><span class="tag">SALE</span><div class="ph tall">FIT SPLIT</div><h3 style="margin-top:12px">FIT SPLIT</h3><p style="margin:0">4-day programme for width and shoulders.</p><div class="pr">222 EGP<s>296 EGP</s></div><button class="btn add" type="button" data-n="FIT SPLIT" data-p="222">Add to cart</button></div><div class="card prod"><span class="tag">SALE</span><div class="ph tall">Upper / Lower</div><h3 style="margin-top:12px">Upper / Lower</h3><p style="margin:0">4 days, balanced strength and size.</p><div class="pr">222 EGP<s>296 EGP</s></div><button class="btn add" type="button" data-n="Upper / Lower" data-p="222">Add to cart</button></div><div class="card prod"><span class="tag">SALE</span><div class="ph tall">Full Body 3-Day</div><h3 style="margin-top:12px">Full Body 3-Day</h3><p style="margin:0">High-frequency plan for busy weeks.</p><div class="pr">222 EGP<s>296 EGP</s></div><button class="btn add" type="button" data-n="Full Body 3-Day" data-p="222">Add to cart</button></div><div class="card prod"><span class="tag">SALE</span><div class="ph tall">Push Pull Legs</div><h3 style="margin-top:12px">Push Pull Legs</h3><p style="margin:0">Classic 5–6 day split for experienced lifters.</p><div class="pr">222 EGP<s>296 EGP</s></div><button class="btn add" type="button" data-n="Push Pull Legs" data-p="222">Add to cart</button></div></div>
+<p style="margin-top:24px"><a class="btn ghost" href="#">Browse all programmes</a></p></div></section>
+
+<section id="faq"><div class="wrap"><p class="eyebrow">Common questions</p><h2>Honest answers.</h2>
+<details><summary>Is it necessary to share my transformation?</summary><p>No. Your privacy comes first. If you agree to share but want to stay anonymous, we blur your face and hide your identity.</p></details><details><summary>What is your refund policy?</summary><p>Within 14 days, as long as your plan hasn't been delivered. A 10% admin fee applies.</p></details>
+<details><summary>How fast will I see results?</summary><p>Most people feel a difference in three weeks and see it in six, if they train and follow the nutrition plan.</p></details>
+<details><summary>I'm a complete beginner. Will this work?</summary><p>Yes. Both Silver and Gold assume nothing and start from where you are.</p></details>
+<details><summary>Do I need a gym?</summary><p>No. Plans adapt to a home setup with minimal equipment or a full gym.</p></details>
+<details><summary>What is included?</summary><p>Custom training and nutrition, regular check-ins, 24-hour replies on working days and progress tracking. Gold also adapts your plan to any injuries or health conditions.</p></details><details><summary>How does the follow-up work?</summary><p>Silver gives you a fixed weekly check-in day to review your progress and questions. Gold gives you daily messaging with Coach Bavly, plus video reviews of your exercises and technique corrections.</p></details><details><summary>Do I get phone or video calls?</summary><p>Direct phone calls, video calls and an optional monthly in-person training session are part of the Gold plan. Silver follow-up is by message on your check-in day.</p></details><details><summary>Can I join if I have an injury or health condition?</summary><p>Yes. On the Gold plan your training and nutrition are adapted to any injury or health condition. Tell us about it in the assessment form so we can plan around it.</p></details>
+<details><summary>How is the plan delivered?</summary><p>After payment you send your receipt on WhatsApp and fill in a short assessment form. Your plan goes live within 1–3 days.</p></details><details><summary>How do I pay and subscribe?</summary><p>Choose your plan and pay through InstaPay, then send the receipt on WhatsApp. After that you fill in a short assessment form and your plan arrives within 1–3 days.</p></details><details><summary>I live outside Egypt. Can I join?</summary><p>Yes. Coaching is fully online, so you can join from anywhere. Message us on WhatsApp and we will arrange a payment method that works from your country.</p></details><details><summary>When does my subscription start?</summary><p>Your subscription period starts on the day you receive your plan and begin training, not on the day you pay, so you never lose a day.</p></details>
+<details><summary>Is payment safe?</summary><p>Yes. You pay through InstaPay and send the receipt on WhatsApp, so no card details are ever shared on the website.</p></details>
+<details><summary>Are plans halal, and what about Ramadan?</summary><p>Yes to both. Nutrition is halal-aware by default and adjusts to Ramadan eating windows.</p></details><details><summary>Are the plans suitable for women too?</summary><p>Yes. Every plan is built around your own goal, whether that is toning, fat loss or building strength, and it works the same for men and women.</p></details>
+<details><summary>Can I add my own recipe?</summary><p>Just tell Coach Bavly about it on WhatsApp and the quantities will be adjusted so the macros fit your goals.</p></details><details><summary>How do I use the discount codes?</summary><p>Copy a code from the Exclusive discounts section and enter it at checkout on the partner’s website to get your extra discount.</p></details>
+</div></section>
+
+<section class="how" id="how-it-works"><div class="wrap"><div class="head"><p class="eyebrow">How it works</p><h2>What happens after you subscribe?</h2>
+<p>Three simple steps from checkout to your first workout.</p></div>
+<div class="steps">
+<div class="step card"><span class="sn">STEP 01</span><h3>Choose your plan</h3><p style="margin:0">Pick Silver or Gold and the duration that fits your goal.</p></div>
+<div class="step card"><span class="sn">STEP 02</span><h3>Pay and upload your receipt</h3><p style="margin:0">Pay by bank transfer, mobile wallet or card, then send the receipt on WhatsApp.</p></div>
+<div class="step card"><span class="sn">STEP 03</span><h3>Complete onboarding</h3><p style="margin:0">Fill in the short form and your custom plan arrives within 1–3 days.</p></div></div>
+<div class="cta-panel"><div><h3>Ready to start your journey?</h3><p>Message us on WhatsApp and a coach replies within 24 hours.</p>
+<div class="trust"><span>✓ Secure payment</span><span>✓ Fast response</span><span>✓ Start your workout in 1–3 days</span></div></div>
+<div class="cta-act"><a class="btn" href="https://wa.me/0000000000" target="_blank" rel="noopener">Let’s start our journey</a><a class="btn ghost" href="#plans">View packages</a></div></div></div></section>
+
+<section id="perks"><div class="wrap"><p class="eyebrow">Partners</p><h2>Exclusive discounts.</h2><p>Use these codes at checkout with our partner brands.</p>
+<div class="grid g3"><div class="card"><div class="ph wide">Apparel Brand logo</div><h3 style="margin-top:14px">Apparel Brand</h3><div class="code"><b>BAVLY15</b><button class="copy" type="button" data-code="BAVLY15">Copy</button></div><a class="btn ghost" href="#">Visit website ↗</a></div><div class="card"><div class="ph wide">Supplement Brand logo</div><h3 style="margin-top:14px">Supplement Brand</h3><div class="code"><b>BAVLY10</b><button class="copy" type="button" data-code="BAVLY10">Copy</button></div><a class="btn ghost" href="#">Visit website ↗</a></div><div class="card"><div class="ph wide">Recovery Brand logo</div><h3 style="margin-top:14px">Recovery Brand</h3><div class="code"><b>BAVLY10</b><button class="copy" type="button" data-code="BAVLY10">Copy</button></div><a class="btn ghost" href="#">Visit website ↗</a></div></div></div></section>
+
+<section id="biz"><div class="wrap"><p class="eyebrow">For business</p><h2>Contact for business enquiries.</h2>
+<p>Partnerships, sponsorships and speaking engagements with Coach Bavly.</p>
+<div class="grid g3">
+<div class="card"><h3>Brand partnerships</h3><p style="margin:0">Sponsorship, ambassadorship and co-branded programmes.</p></div>
+<div class="card"><h3>Speaking</h3><p style="margin:0">Conferences, corporate events and podcasts.</p></div>
+<div class="card"><h3>Stats and exposure</h3><p style="margin:0">Reach, demographics and engagement on request.</p></div></div>
+<p style="margin-top:20px"><a href="#">bavlyfit@gmail.com</a> · Replies within two working days.</p></div></section>
+
+<footer><div class="wrap grid g3">
+<div><strong>BAVLY FIT</strong><p>Coached by Bavly. Plans built around you. Permanent change, not temporary hype.</p></div>
+<div><strong>Legal</strong><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a><a href="#">Brand guidelines</a></div>
+<div><strong>Follow Coach Bavly</strong><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">TikTok</a></div>
+<div style="grid-column:1/-1"><strong>Subscribe</strong><p>Training insights, split drops and special discounts.</p><form class="news" onsubmit="return false"><input type="email" placeholder="Enter your email address"><button type="button">Subscribe</button><p class="note" id="nm" style="width:100%;margin:6px 0 0;color:#cfd8ee"></p></form><p class="note" style="margin-top:8px">By subscribing you agree to receive our offers by email.</p><p class="note" style="margin-top:16px">Pay with bank transfer · Mobile wallet · Cards</p></div><div style="grid-column:1/-1"><p class="note">Operated by BAVLY FIT · 1 Example Street, Your City · WhatsApp +20 122 719 9039 · bavlyfit@gmail.com<br>© 2026 BAVLY FIT. All rights reserved.</p></div></div></footer>
+<script>
+(function(){if(window.matchMedia&&matchMedia('(max-width:720px)').matches)return;var els=document.querySelectorAll('section .wrap > *, section .grid > *, .timeline li');
+els.forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',(i%4)*0.08+'s')});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
+<div class="mbar"><a class="btn" href="#plans">BE FIT NOW</a><a class="btn wa-b" data-g="1" href="https://wa.me/0000000000" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a></div>
+<a class="wa" href="https://wa.me/0000000000" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+<div id="shade"></div>
+<aside id="drawer" aria-label="Cart"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Your cart</h3><button class="icon-btn" id="cx" type="button">Close</button></div>
+<div id="items"></div><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px"><span>Total</span><span id="tot">$0</span></div><button class="btn" id="co" type="button" style="cursor:pointer;font:inherit;font-weight:600">Checkout</button></aside>
+<dialog id="vid"><div class="row"><h3 style="margin:0">Watch the intro</h3><button class="icon-btn" type="button" onclick="this.closest('dialog').close()">Close</button></div><div class="ph wide">Intro video player — 16:9</div></dialog>
+<iframe name="leadframe" title="" aria-hidden="true" tabindex="-1" style="display:none"></iframe>
+<dialog id="chk"><div class="row"><h3 style="margin:0">Order summary</h3><button class="icon-btn" type="button" onclick="this.closest('dialog').close()">Close</button></div><div id="cob"></div><a class="btn" id="cow" href="#" target="_blank" rel="noopener" style="margin-top:14px">Send order on WhatsApp</a></dialog>
+<dialog id="pol"><div class="row"><h3 id="polt" style="margin:0"></h3><button class="icon-btn" type="button" onclick="this.closest('dialog').close()">Close</button></div><p id="polb" style="margin:0"></p></dialog>
+<dialog id="srch"><div class="row"><h3 style="margin:0">Search programmes</h3><button class="icon-btn" type="button" onclick="this.closest('dialog').close()">Close</button></div><input id="sq" placeholder="Search by name…"></dialog>
+<script>
+(function(){
+var WA='201227199039';function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};
+var LANG='en',AR={"By subscribing you agree to receive our offers by email.": "باشتراكك فإنك توافق على استلام عروضنا عبر البريد الإلكتروني.", "How does the follow-up work?": "كيف تتم المتابعة؟", "Silver gives you a fixed weekly check-in day to review your progress and questions. Gold gives you daily messaging with Coach Bavly, plus video reviews of your exercises and technique corrections.": "في الباقة الفضية لديك يوم متابعة أسبوعي ثابت لمراجعة تقدّمك وأسئلتك. وفي الباقة الذهبية تراسل الكابتن بافلي يومياً، مع مراجعة فيديوهات تمارينك وتصحيح الأداء.", "Do I get phone or video calls?": "هل أحصل على مكالمات هاتفية أو مكالمات فيديو؟", "Direct phone calls, video calls and an optional monthly in-person training session are part of the Gold plan. Silver follow-up is by message on your check-in day.": "المكالمات الهاتفية ومكالمات الفيديو وجلسة تدريب شخصية شهرية اختيارية متاحة في الباقة الذهبية. أما الفضية فمتابعتها كتابية في يوم المتابعة.", "Can I join if I have an injury or health condition?": "هل يمكنني الاشتراك إذا كان لديّ إصابة أو حالة صحية؟", "Yes. On the Gold plan your training and nutrition are adapted to any injury or health condition. Tell us about it in the assessment form so we can plan around it.": "نعم. في الباقة الذهبية يتم تكييف تدريبك وتغذيتك مع أي إصابة أو حالة صحية. أخبرنا بها في نموذج التقييم لنخطط على أساسها.", "How do I pay and subscribe?": "كيف أدفع وأشترك؟", "Choose your plan and pay through InstaPay, then send the receipt on WhatsApp. After that you fill in a short assessment form and your plan arrives within 1–3 days.": "اختر باقتك وادفع عبر إنستاباي، ثم أرسل الإيصال على واتساب. بعدها تملأ نموذج تقييم قصير وتصلك خطتك خلال 1–3 أيام.", "I live outside Egypt. Can I join?": "أعيش خارج مصر. هل يمكنني الاشتراك؟", "Yes. Coaching is fully online, so you can join from anywhere. Message us on WhatsApp and we will arrange a payment method that works from your country.": "نعم. التدريب أونلاين بالكامل فيمكنك الانضمام من أي مكان. راسلنا على واتساب وسنرتّب لك وسيلة دفع مناسبة من بلدك.", "When does my subscription start?": "متى تبدأ مدة اشتراكي؟", "Your subscription period starts on the day you receive your plan and begin training, not on the day you pay, so you never lose a day.": "تبدأ مدة اشتراكك من يوم استلام خطتك وبدء التدريب، وليس من يوم الدفع، فلا تخسر أي يوم.", "Are the plans suitable for women too?": "هل الخطط مناسبة للسيدات أيضاً؟", "Yes. Every plan is built around your own goal, whether that is toning, fat loss or building strength, and it works the same for men and women.": "نعم. كل خطة تُبنى حول هدفك الشخصي، سواء كان شدّ القوام أو حرق الدهون أو بناء القوة، وتناسب الرجال والسيدات على حد سواء.", "How do I use the discount codes?": "كيف أستخدم أكواد الخصم؟", "Copy a code from the Exclusive discounts section and enter it at checkout on the partner’s website to get your extra discount.": "انسخ الكود من قسم الخصومات الحصرية وأدخله عند الدفع في موقع الشريك لتحصل على خصمك الإضافي.", "222 EGP": "222 ج.م", "296 EGP": "296 ج.م", "Plans adapted to any injuries or health conditions": "خطط مُكيّفة لأي إصابات أو حالات صحية", "Plans adapted to injuries or health conditions": "خطط مُكيّفة للإصابات أو الحالات الصحية", "Thanks! Press Send in your email app to finish subscribing.": "شكراً! اضغط إرسال في تطبيق البريد لإكمال الاشتراك.", "Direct phone calls": "مكالمات هاتفية مباشرة", "Direct video calls": "مكالمات فيديو مباشرة", "Monthly in-person training session (optional)": "جلسة تدريب شخصية شهرية (اختيارية)", "Custom training plan by Captain Bavly": "خطة تدريب مخصّصة من الكابتن بافلي", "Side by side": "جنباً إلى جنب", "Package comparison.": "مقارنة الباقات.", "A transparent feature-by-feature comparison across both coaching plans.": "مقارنة شفافة ميزة بميزة بين باقتي التدريب.", "Features": "المميزات", "Silver": "الفضية", "Gold": "الذهبية", "Custom training plan": "خطة تدريب مخصّصة", "Custom nutrition plan": "خطة تغذية مخصّصة", "Check-ins & follow-up": "المتابعة والتقييمات", "Weekly": "أسبوعياً", "Daily": "يومياً", "Messaging with the coach": "المراسلة مع الكابتن", "On check-in day": "في يوم المتابعة", "Every day": "كل يوم", "Response time": "وقت الردّ", "Within 24 hours": "خلال 24 ساعة", "Priority": "أولوية", "Progress evaluation & programme adjustments": "تقييم التقدّم وتعديل البرنامج", "Exercise performance monitoring & video reviews": "مراقبة أداء التمارين ومراجعة الفيديوهات", "Technique corrections & coaching feedback": "تصحيح الأداء وملاحظات التدريب", "Free bonus month (1 & 3 month plans)": "شهر إضافي مجاناً (لباقات 1 و3 أشهر)", "Plan delivered within 1–3 days": "تسليم الخطة خلال 1–3 أيام", "Starting price": "السعر الابتدائي", "From 600 EGP": "من 600 ج.م", "From 1,080 EGP": "من 1,080 ج.م", "Choose Silver": "اختر الفضية", "Choose Gold": "اختر الذهبية", "Included": "مشمول", "Not included": "غير مشمول", "Nicknamed “stick” as a skinny kid, I was humiliated by my best friend in front of everyone and promised myself: never again.": "لقّبوني «العصا» وأنا طفل نحيف، وأهانني أعزّ أصدقائي أمام الجميع، فوعدت نفسي: لن يتكرر هذا أبداً.", "After a year of training in secret and earning three international certifications, I have helped more than 20,000 people change their bodies and their confidence.": "وبعد عام من التدريب سراً والحصول على ثلاث شهادات دولية، ساعدت أكثر من 20,000 شخص على تغيير أجسامهم وثقتهم بأنفسهم.", "Sale — 25% off all plans ·": "تخفيضات — خصم 25% على جميع الباقات ·", "Claim the offer": "احصل على العرض", "Coach Bavly": "الكابتن بافلي", "Your team": "فريقك", "Plans": "الباقات", "Results": "النتائج", "FAQ": "الأسئلة الشائعة", "Programs": "البرامج", "BE FIT NOW": "ابدأ الآن", "BAVLY FIT · Coached by Bavly": "BAVLY FIT · بإشراف الكابتن بافلي", "Real change. Built around your life.": "تغيير حقيقي. مصمّم حول حياتك.", "A custom training plan, a nutrition plan built around your food and budget, and direct coaching support. Everything you need to change, in one place.": "خطة تدريب مخصّصة، وخطة تغذية مبنية على طعامك وميزانيتك، ودعم تدريبي مباشر. كل ما تحتاجه لتتغيّر في مكان واحد.", "Join BAVLY FIT": "انضم إلى BAVLY FIT", "▶ Watch video": "▶ شاهد الفيديو", "New members / month": "مشترك جديد شهرياً", "Years coaching": "سنوات في التدريب", "International certificates": "شهادات دولية", "Hero photo — coach mid-session": "صورة رئيسية — الكابتن أثناء التمرين", "See your coach in action": "شاهد كابتنك أثناء العمل", "Real training. Real intensity. No staged shots.": "تدريب حقيقي. مجهود حقيقي. بدون مشاهد تمثيلية.", "Intro video — 60 seconds of a live session": "فيديو تعريفي — 60 ثانية من حصة حقيقية", "Portrait — Coach Bavly": "صورة شخصية — الكابتن بافلي", "Who is Coach Bavly": "من هو الكابتن بافلي", "The coach. The mentor. The big brother.": "المدرّب. الموجّه. الأخ الأكبر.", "[Certificate 1]": "[الشهادة 1]", "[Certificate 2]": "[الشهادة 2]", "[Certificate 3]": "[الشهادة 3]", "[Awarding body · year]": "[الجهة المانحة · السنة]", "The hard way": "الطريق الصعب", "It wasn’t a glow-up. It was a grind.": "لم يكن تحوّلاً سهلاً. كان كفاحاً.", "Every plan we write comes from someone who failed first. This is how BAVLY FIT really started.": "كل خطة نكتبها وراءها شخص فشل أولاً. هكذا بدأت BAVLY FIT فعلاً.", "The Stick": "العصا", "They called me “stick”: skinny, quiet, an easy target. Then my best friend pointed at my arms and the whole group laughed. I walked home alone.": "ناداني الجميع «العصا»: نحيف وهادئ وهدف سهل. ثم أشار أعزّ أصدقائي إلى ذراعيّ وضحكت المجموعة كلها. مشيت إلى البيت وحدي.", "Day one": "اليوم الأول", "I walked into a gym with shaking hands and lifted an empty bar. A man twice my size smirked. I went back the next morning at 5 a.m. anyway.": "دخلت الجيم بيدين ترتجفان ورفعت البار فارغاً. ابتسم رجل بحجم ضعف حجمي بسخرية. ومع ذلك عدت في صباح اليوم التالي في الخامسة فجراً.", "One year of nothing": "عام بلا نتيجة", "I ate more, trained harder and changed almost nothing. One night I wrote “I’m done” in my notes app. By morning I had deleted it.": "أكلت أكثر، وتدرّبت أكثر، ولم يتغيّر شيء تقريباً. في إحدى الليالي كتبت «انتهيت» في تطبيق الملاحظات، وبحلول الصباح كنت قد حذفتها.", "The turning point": "نقطة التحوّل", "I finally learned how to eat, progress and recover. The scale moved, and so did I. I qualified as a coach to help people who felt invisible too.": "تعلّمت أخيراً كيف آكل وأتقدّم وأستشفي. تحرّك الميزان وتحرّكت معه. وتأهّلت كمدرّب لأساعد من شعروا بأنهم غير مرئيين مثلي.", "The kid who stayed": "الطفل الذي صمد", "Members in 20+ countries, a team that answers fast and a promise: nobody trains alone.": "مشتركون في أكثر من 20 دولة، وفريق يردّ بسرعة، ووعد: لا أحد يتدرّب وحده.", "Chapter": "الفصل", "Real clients": "عملاء حقيقيون", "The proof is in the progress.": "الدليل في التقدّم.", "Explore the journeys of clients who committed to the process. Sharing is always optional: faces can be blurred on request.": "تعرّف على رحلات عملاء التزموا بالرحلة. المشاركة اختيارية دائماً، ويمكن إخفاء الوجوه عند الطلب.", "Before": "قبل", "After": "بعد", "Results not typical. Outcomes depend on your starting point, consistency and adherence.": "النتائج تختلف من شخص لآخر. تعتمد على نقطة البداية والانتظام والالتزام.", "What our champions say": "ماذا يقول أبطالنا", "From people who did the work.": "من أناس بذلوا المجهود فعلاً.", "Video — Sara": "فيديو — سارة", "Sara": "سارة", "Nurse · 36 · Silver plan": "ممرضة · 36 · الباقة الفضية", "Video — Hamza": "فيديو — حمزة", "Hamza": "حمزة", "Engineer · 28 · Gold plan": "مهندس · 28 · الباقة الذهبية", "Video — Dina": "فيديو — دينا", "Dina": "دينا", "Teacher · 44 · Silver plan": "معلمة · 44 · الباقة الفضية", "Straight from the chat": "مباشرة من المحادثات", "Every package includes": "كل باقة تشمل", "Comprehensive features in every coaching package.": "مميزات شاملة في كل باقة تدريب.", "Workout plan preview": "معاينة خطة التمرين", "Workout plan": "خطة التمرين", "A custom training programme built around your experience, schedule and goals, with a video tutorial for every exercise.": "برنامج تدريب مخصّص حسب خبرتك ووقتك وأهدافك، مع فيديو شرح لكل تمرين.", "Diet plan preview": "معاينة خطة التغذية", "Diet plan": "خطة التغذية", "Science-based nutrition with precise macros, matched to your lifestyle and budget, with flexible food swaps.": "تغذية قائمة على العلم بماكروز دقيقة، تناسب نمط حياتك وميزانيتك، مع بدائل غذائية مرنة.", "Follow-up preview": "معاينة المتابعة", "Follow-up": "المتابعة", "Scheduled check-ins, progress tracking and direct coach access so you stay on track.": "متابعات مجدولة وتتبّع للتقدّم وتواصل مباشر مع الكابتن لتبقى على المسار.", "What you get from day one.": "ما ستحصل عليه من اليوم الأول.", "Three people follow you on WhatsApp every working day, for one price.": "ثلاثة أشخاص يتابعونك على واتساب كل يوم عمل، بسعر واحد.", "Nutritionist": "أخصائي التغذية", "Adjusts your meal plan every two weeks and answers food, restaurant and supplement questions the same day.": "يعدّل خطتك الغذائية كل أسبوعين ويجيب عن أسئلة الطعام والمطاعم والمكمّلات في نفس اليوم.", "Coach": "الكابتن", "Follows your training, progresses your weights gradually and swaps movements around an injury or trip.": "يتابع تدريبك ويرفع أوزانك تدريجياً ويبدّل التمارين عند الإصابة أو السفر.", "Support lead": "مسؤول الدعم", "Tracks your consistency, reaches out when you stall and handles everything outside training and food.": "يتابع التزامك ويتواصل معك عند التوقف ويتولّى كل ما هو خارج التدريب والتغذية.", "On the Gold plan, tell us about any injury or health condition and your plan is adapted to it. Your plan arrives within 1–3 days.": "في الباقة الذهبية، أخبرنا بأي إصابة أو حالة صحية وسيتم تكييف خطتك معها. تصلك خطتك خلال 1–3 أيام.", "Choose the plan that suits you.": "اختر الباقة التي تناسبك.", "Both plans include custom training and nutrition. The difference is how closely we follow you.": "كلتا الباقتين تشملان تدريباً وتغذية مخصّصين. الفرق في درجة قربنا من متابعتك.", "Sale offer": "عرض التخفيضات", "Silver Plan": "الباقة الفضية", "Weekly follow-up": "متابعة أسبوعية", "1 Month + 1 Free": "شهر + شهر مجاناً", "3 Months + 1 Free": "3 أشهر + شهر مجاناً", "6 Months": "6 أشهر", "12 Months": "12 شهراً", "1 extra month FREE (2 months access)": "شهر إضافي مجاناً (اشتراك لمدة شهرين)", "1 extra month FREE (4 months access)": "شهر إضافي مجاناً (اشتراك لمدة 4 أشهر)", "one-off": "دفعة واحدة", "vs the regular price": "مقارنة بالسعر العادي", "Custom training and nutrition plans": "خطط تدريب وتغذية مخصّصة", "A fixed weekly check-in day to review progress and questions": "يوم متابعة أسبوعي ثابت لمراجعة التقدّم والأسئلة", "Progress evaluation and programme adjustments": "تقييم التقدّم وتعديل البرنامج", "Plan built and followed by a specialist team under the coach": "خطة يبنيها ويتابعها فريق متخصص تحت إشراف الكابتن", "Messaging available on your check-in day": "المراسلة متاحة في يوم المتابعة", "Get started ↗": "ابدأ الآن ↖", "Secure checkout · upload your receipt to begin.": "دفع آمن · ارفع إيصال الدفع لتبدأ.", "Most popular": "الأكثر طلباً", "Gold Plan": "الباقة الذهبية", "Daily follow-up": "متابعة يومية", "1 Month": "شهر واحد", "3 Months": "3 أشهر", "Daily messaging with the coach for questions and support": "مراسلة يومية مع الكابتن للأسئلة والدعم", "Exercise performance monitoring and video reviews": "مراقبة أداء التمارين ومراجعة الفيديوهات", "Technique corrections and coaching feedback": "تصحيح الأداء وملاحظات التدريب", "Direct, consistent coaching throughout": "تدريب مباشر ومستمر طوال المدة", "BAVLY FIT Splits": "برامج BAVLY FIT", "Transform your physique with BAVLY FIT Splits.": "غيّر جسمك مع برامج BAVLY FIT.", "Instant access to premium self-guided training programmes. No subscription, no waiting.": "وصول فوري إلى برامج تدريب احترافية ذاتية. بدون اشتراك وبدون انتظار.", "SALE": "تخفيض", "FIT SPLIT": "FIT SPLIT", "4-day programme for width and shoulders.": "برنامج 4 أيام لعرض الكتفين والجسم.", "Add to cart": "أضف إلى السلة", "Upper / Lower": "علوي / سفلي", "4 days, balanced strength and size.": "4 أيام، قوة وحجم متوازنان.", "Full Body 3-Day": "جسم كامل 3 أيام", "High-frequency plan for busy weeks.": "خطة عالية التكرار للأسابيع المزدحمة.", "Push Pull Legs": "دفع سحب أرجل", "Classic 5–6 day split for experienced lifters.": "تقسيم كلاسيكي 5–6 أيام للمتمرّسين.", "Browse all programmes": "تصفّح كل البرامج", "Common questions": "أسئلة شائعة", "Honest answers.": "إجابات صريحة.", "What is the difference between coaching and BAVLY FIT Splits?": "ما الفرق بين التدريب وبرامج BAVLY FIT؟", "Coaching is fully customised with direct follow-up. Splits are ready-made, self-guided programmes you buy and access instantly.": "التدريب مخصّص بالكامل مع متابعة مباشرة. أما البرامج فهي جاهزة وذاتية، تشتريها وتبدأ فوراً.", "Is it necessary to share my transformation?": "هل يجب أن أشارك تحوّلي؟", "No. Your privacy comes first. If you agree to share but want to stay anonymous, we blur your face and hide your identity.": "لا. خصوصيتك أولاً. وإن وافقت على المشاركة وأردت البقاء مجهولاً، نُخفي وجهك وهويتك.", "What is your refund policy?": "ما سياسة الاسترداد؟", "Within 14 days, as long as your plan hasn't been delivered. A 10% admin fee applies.": "خلال 14 يوماً ما دامت خطتك لم تُسلَّم بعد. تُطبَّق رسوم إدارية 10%.", "How fast will I see results?": "متى سأرى النتائج؟", "Most people feel a difference in three weeks and see it in six, if they train and follow the nutrition plan.": "يشعر أغلب الناس بالفرق خلال ثلاثة أسابيع ويرونه خلال ستة، إذا تدرّبوا والتزموا بالتغذية.", "I'm a complete beginner. Will this work?": "أنا مبتدئ تماماً. هل ستناسبني؟", "Yes. Both Silver and Gold assume nothing and start from where you are.": "نعم. الباقتان الفضية والذهبية لا تفترضان شيئاً وتبدآن من مستواك الحالي.", "Do I need a gym?": "هل أحتاج إلى جيم؟", "No. Plans adapt to a home setup with minimal equipment or a full gym.": "لا. الخطط تتكيّف مع التمرين في المنزل بأدوات بسيطة أو في جيم كامل.", "What is included?": "ماذا تشمل الباقة؟", "Custom training and nutrition, regular check-ins, 24-hour replies on working days and progress tracking. Gold also adapts your plan to any injuries or health conditions.": "تدريب وتغذية مخصّصان، ومتابعات منتظمة، وردّ خلال 24 ساعة في أيام العمل، وتتبّع للتقدّم. وتضيف الباقة الذهبية تكييف خطتك مع أي إصابات أو حالات صحية.", "How is the plan delivered?": "كيف تصلني الخطة؟", "After payment you send your receipt on WhatsApp and fill in a short assessment form. Your plan goes live within 1–3 days.": "بعد الدفع ترسل الإيصال على واتساب وتملأ نموذج تقييم قصير، وتصلك خطتك خلال 1–3 أيام.", "Is payment safe?": "هل الدفع آمن؟", "Yes. You pay through InstaPay and send the receipt on WhatsApp, so no card details are ever shared on the website.": "نعم. تدفع عبر إنستاباي وترسل الإيصال على واتساب، فلا تتم مشاركة أي بيانات بطاقة عبر الموقع.", "Are plans halal, and what about Ramadan?": "هل الخطط حلال؟ وماذا عن رمضان؟", "Yes to both. Nutrition is halal-aware by default and adjusts to Ramadan eating windows.": "نعم للاثنين. التغذية مراعية للحلال افتراضياً وتتكيّف مع مواعيد الأكل في رمضان.", "Can I add my own recipe?": "هل يمكنني إضافة وصفتي الخاصة؟", "Just tell Coach Bavly about it on WhatsApp and the quantities will be adjusted so the macros fit your goals.": "أخبر الكابتن بافلي بها على واتساب وسيتم تعديل الكميات لتناسب الماكروز أهدافك.", "Which plan do I need?": "أي باقة أحتاج؟", "Choose Gold if you have injuries or health conditions. Otherwise Silver is the right fit.": "اختر الباقة الذهبية إن كانت لديك إصابات أو حالات صحية، وإلا فالباقة الفضية مناسبة لك.", "How it works": "كيف تعمل", "What happens after you subscribe?": "ماذا يحدث بعد الاشتراك؟", "Three simple steps from checkout to your first workout.": "ثلاث خطوات بسيطة من الدفع إلى أول تمرين.", "STEP 01": "الخطوة 01", "STEP 02": "الخطوة 02", "STEP 03": "الخطوة 03", "Choose your plan": "اختر باقتك", "Pick Silver or Gold and the duration that fits your goal.": "اختر الفضية أو الذهبية والمدة التي تناسب هدفك.", "Pay and upload your receipt": "ادفع وارفع الإيصال", "Pay by bank transfer, mobile wallet or card, then send the receipt on WhatsApp.": "ادفع بتحويل بنكي أو محفظة إلكترونية أو بطاقة، ثم أرسل الإيصال على واتساب.", "Complete onboarding": "أكمل التسجيل", "Fill in the short form and your custom plan arrives within 1–3 days.": "املأ النموذج القصير وتصلك خطتك المخصّصة خلال 1–3 أيام.", "Ready to start your journey?": "جاهز لتبدأ رحلتك؟", "Message us on WhatsApp and a coach replies within 24 hours.": "راسلنا على واتساب ويردّ عليك أحد المدربين خلال 24 ساعة.", "✓ Secure payment": "✓ دفع آمن", "✓ Fast response": "✓ ردّ سريع", "✓ Start your workout in 1–3 days": "✓ ابدأ تمرينك خلال 1–3 أيام", "Let’s start our journey": "لنبدأ رحلتنا", "View packages": "عرض الباقات", "Partners": "الشركاء", "Exclusive discounts.": "خصومات حصرية.", "Use these codes at checkout with our partner brands.": "استخدم هذه الأكواد عند الدفع لدى ماركات شركائنا.", "Apparel Brand logo": "شعار ماركة الملابس", "Apparel Brand": "ماركة ملابس", "Copy": "نسخ", "Visit website ↗": "زيارة الموقع ↖", "Supplement Brand logo": "شعار ماركة المكمّلات", "Supplement Brand": "ماركة مكمّلات", "Recovery Brand logo": "شعار ماركة الاستشفاء", "Recovery Brand": "ماركة استشفاء", "For business": "للأعمال", "Contact for business enquiries.": "تواصل معنا لاستفسارات الأعمال.", "Partnerships, sponsorships and speaking engagements with Coach Bavly.": "شراكات ورعايات وفعاليات حديث مع الكابتن بافلي.", "Brand partnerships": "شراكات الماركات", "Sponsorship, ambassadorship and co-branded programmes.": "رعايات وسفراء علامات وبرامج بعلامة مشتركة.", "Speaking": "المحاضرات", "Conferences, corporate events and podcasts.": "مؤتمرات وفعاليات شركات وبودكاست.", "Stats and exposure": "الإحصاءات والانتشار", "Reach, demographics and engagement on request.": "الوصول والفئات والتفاعل عند الطلب.", "· Replies within two working days.": "· نردّ خلال يومي عمل.", "Coached by Bavly. Plans built around you. Permanent change, not temporary hype.": "بإشراف الكابتن بافلي. خطط مبنية حولك. تغيير دائم لا حماس مؤقت.", "Legal": "قانوني", "Privacy": "الخصوصية", "Terms": "الشروط", "Refund policy": "سياسة الاسترداد", "Brand guidelines": "إرشادات العلامة", "Follow Coach Bavly": "تابع الكابتن بافلي", "Instagram": "إنستغرام", "Facebook": "فيسبوك", "YouTube": "يوتيوب", "TikTok": "تيك توك", "Subscribe": "اشترك", "Training insights, split drops and special discounts.": "نصائح تدريب وبرامج جديدة وخصومات خاصة.", "Pay with bank transfer · Mobile wallet · Cards": "ادفع بالتحويل البنكي · المحفظة الإلكترونية · البطاقات", "Operated by BAVLY FIT · 1 Example Street, Your City · WhatsApp +20 122 719 9039 · bavlyfit@gmail.com": "تديرها BAVLY FIT · 1 شارع المثال، مدينتك · واتساب +20 122 719 9039 · bavlyfit@gmail.com", "© 2026 BAVLY FIT. All rights reserved.": "© 2026 BAVLY FIT. جميع الحقوق محفوظة.", "WhatsApp": "واتساب", "Your cart": "سلتك", "Close": "إغلاق", "Your cart is empty.": "سلتك فارغة.", "Total": "الإجمالي", "Checkout": "إتمام الشراء", "Watch the intro": "شاهد المقدمة", "Intro video player — 16:9": "مشغّل الفيديو التعريفي — 16:9", "Order summary": "ملخص الطلب", "Send order on WhatsApp": "أرسل الطلب على واتساب", "Search programmes": "ابحث في البرامج", "Remove": "حذف", "Your cart is empty. Add a programme first.": "سلتك فارغة. أضف برنامجاً أولاً.", "Copied!": "تم النسخ!", "Please enter a valid email address.": "من فضلك أدخل بريداً إلكترونياً صحيحاً.", "Subscribed. Welcome to BAVLY FIT.": "تم الاشتراك. أهلاً بك في BAVLY FIT.", "We only use your details to deliver your coaching and never sell them. Transformation photos are shared only with your consent.": "نستخدم بياناتك فقط لتقديم التدريب ولا نبيعها أبداً. لا تُنشر صور التحوّل إلا بموافقتك.", "Plans are personal and not transferable. Results vary by person. Nothing here is medical advice.": "الباقات شخصية وغير قابلة للتحويل. تختلف النتائج من شخص لآخر. لا يُعدّ أي محتوى هنا نصيحة طبية.", "Refunds within 14 days, before your plan is delivered. A 10% admin fee applies.": "الاسترداد خلال 14 يوماً قبل تسليم خطتك. تُطبَّق رسوم إدارية 10%.", "Please do not reuse the BAVLY FIT name, logo or photos without written permission.": "من فضلك لا تعِد استخدام اسم BAVLY FIT أو شعارها أو صورها دون إذن كتابي.", "Enter your email address": "أدخل بريدك الإلكتروني", "Search by name…": "ابحث بالاسم…", "Cart": "السلة", "__title": "BAVLY FIT — تدرّب بذكاء · تدريب لياقة أونلاين", "Client 1 · [duration] · [result]": "العميل 1 · [المدة] · [النتيجة]", "Client 2 · [duration] · [result]": "العميل 2 · [المدة] · [النتيجة]", "Client 3 · [duration] · [result]": "العميل 3 · [المدة] · [النتيجة]", "Client 4 · [duration] · [result]": "العميل 4 · [المدة] · [النتيجة]", "Client 5 · [duration] · [result]": "العميل 5 · [المدة] · [النتيجة]", "Client 6 · [duration] · [result]": "العميل 6 · [المدة] · [النتيجة]", "Client 7 · [duration] · [result]": "العميل 7 · [المدة] · [النتيجة]", "Client 8 · [duration] · [result]": "العميل 8 · [المدة] · [النتيجة]", "Client chat screenshot 1": "لقطة من محادثة عميل 1", "Client chat screenshot 2": "لقطة من محادثة عميل 2", "Client chat screenshot 3": "لقطة من محادثة عميل 3", "Client chat screenshot 4": "لقطة من محادثة عميل 4", "Client chat screenshot 5": "لقطة من محادثة عميل 5", "Client chat screenshot 6": "لقطة من محادثة عميل 6", "Chapter 01": "الفصل 01", "Chapter 02": "الفصل 02", "Chapter 03": "الفصل 03", "Chapter 04": "الفصل 04", "Chapter 05": "الفصل 05"};
+function tx(k){return LANG==='ar'&&AR[k]?AR[k]:k}
+function money(n){return (+n).toLocaleString('en-US')+(LANG==='ar'?' ج.م':' EGP')}
+$$('.plan[data-prices]').forEach(function(c){var p=c.dataset.prices.split(',').map(function(x){return x.split(':')}),b=(c.dataset.bonus||'').split('|'),t=$$('.tabs span',c);
+function set(i){t.forEach(function(x,j){x.classList.toggle('on',i===j)});$('.price b',c).textContent=money(p[i][0]);$('.was',c).textContent=money(p[i][1]);var pr=p[i],sv=Math.round((1-pr[0]/pr[1])*100),ar=LANG==='ar';$('.save',c).textContent=(ar?'وفّر ':'Save ')+sv+'%';$('.bonus',c).textContent=tx(b[i]||'');$('.btn',c).href=wa(ar?('مرحباً! أرغب في الاشتراك في '+$('h3',c).textContent+'.\n- المدة: '+t[i].textContent+'\n- العرض: '+(b[i]?tx(b[i])+'؛ ':'')+'سعر التخفيضات، وفّر '+sv+'%\n- المبلغ المطلوب: '+money(pr[0])+' (السعر الأصلي '+money(pr[1])+')'):('Hello! I would like to subscribe to the '+$('h3',c).textContent+'.\n- Duration: '+t[i].textContent+'\n- Offer: '+(b[i]?b[i]+'; ':'')+'Sale price, save '+sv+'%\n- Amount to pay: '+money(pr[0])+' (regular price '+money(pr[1])+')'))}
+t.forEach(function(x,i){x.setAttribute('role','button');x.tabIndex=0;x.onclick=function(){set(i)};x.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(i)}}});c._set=set;set(0)});
+$$('.car-ctl button').forEach(function(b){b.onclick=function(){var c=document.getElementById(b.dataset.t);c.scrollBy({left:b.dataset.d*c.clientWidth*.8,behavior:'smooth'})}});
+$$('.copy').forEach(function(b){b.onclick=function(){var code=b.dataset.code;function done(){b.textContent=tx('Copied!');setTimeout(function(){b.textContent=tx('Copy')},1600)}
+function fb(){var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fb)}else fb()}});
+var cart=[],dr=$('#drawer'),sh=$('#shade');
+function tog(o){dr.classList.toggle('open',o);sh.classList.toggle('open',o)}
+function draw(){var h='',t=0;cart.forEach(function(x,i){t+=x.p;h+='<div class="ci"><span>'+tx(x.n)+' · '+money(x.p)+'</span><button type="button" data-i="'+i+'">'+tx('Remove')+'</button></div>'});
+$('#items').innerHTML=h||'<p>'+tx('Your cart is empty.')+'</p>';$('#tot').textContent=money(t);
+$$('#items button').forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.i,1);draw()}})}
+$$('.add').forEach(function(b){b.onclick=function(){cart.push({n:b.dataset.n,p:+b.dataset.p});draw();tog(true)}});
+$('#cx').onclick=function(){tog(false)};sh.onclick=function(){tog(false)};draw();
+
+
+$('#sq').oninput=function(){var q=this.value.toLowerCase();$$('.prod').forEach(function(p){p.style.display=p.textContent.toLowerCase().indexOf(q)>-1?'':'none'})};
+$('#sq').onkeydown=function(e){if(e.key==='Enter'){$('#srch').close();location.hash='programs'}};
+['car1','car2'].forEach(function(id){var c=document.getElementById(id);if(!c||!c.firstElementChild||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+var vis=false,hold=false;
+function step(){if(c.scrollLeft+c.clientWidth>=c.scrollWidth-4){c.scrollTo({left:0,behavior:'smooth'})}else{c.scrollBy({left:c.firstElementChild.getBoundingClientRect().width+16,behavior:'smooth'})}}
+setInterval(function(){if(vis&&!hold)step()},2800);
+['mouseenter','touchstart','focusin'].forEach(function(e){c.addEventListener(e,function(){hold=true},{passive:true})});
+['mouseleave','touchend','focusout'].forEach(function(e){c.addEventListener(e,function(){hold=false},{passive:true})});
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting},{threshold:.3}).observe(c)}else{vis=true}
+});
+var emailOK=function(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)};
+var POL={'Privacy':'We only use your details to deliver your coaching and never sell them. Transformation photos are shared only with your consent.','Terms':'Plans are personal and not transferable. Results vary by person. Nothing here is medical advice.','Refund policy':'Refunds within 14 days, before your plan is delivered. A 10% admin fee applies.','Brand guidelines':'Please do not reuse the BAVLY FIT name, logo or photos without written permission.'};
+var L={'Browse all programmes':'#programs','Visit website ↗':'https://example.com','App Store':'https://apps.apple.com','Google Play':'https://play.google.com/store','Shop supplements':'https://example.com/shop','Watch on YouTube':'https://www.youtube.com','Instagram':'https://www.instagram.com','Facebook':'https://www.facebook.com','YouTube':'https://www.youtube.com','TikTok':'https://www.tiktok.com'};
+$$('a[href="#"]').forEach(function(a){var t=a.textContent.trim();if(a.id==='wbtn')return;
+if(t.indexOf('@')>-1){a.href='mailto:'+t;return}
+if(POL[t]){a.onclick=function(e){e.preventDefault();$('#polt').textContent=tx(t);$('#polb').textContent=tx(POL[t]);$('#pol').showModal()};return}
+if(L[t]){a.href=L[t];if(L[t].charAt(0)!=='#'){a.target='_blank';a.rel='noopener'}}});
+$$('a[href*="wa.me/0000000000"]').forEach(function(a){if(!a.closest('.plan'))a.setAttribute('data-g','1')});
+function genWA(){$$('[data-g]').forEach(function(a){a.href=wa(LANG==='ar'?'مرحباً! أنا مهتم ببدء رحلتي التدريبية.':'Hello! I am interested in starting my coaching journey.')});$$('[data-wp]').forEach(function(a){var n=a.getAttribute('data-wp');a.href=wa(LANG==='ar'?'مرحباً! أرغب في الاشتراك في '+tx(n)+'.':'Hello! I would like to subscribe to the '+n+'.')})}genWA();
+$('#co').onclick=function(){var t=0,h='';cart.forEach(function(x){t+=x.p;h+='<div class="ci"><span>'+tx(x.n)+'</span><span>'+money(x.p)+'</span></div>'});
+if(!cart.length){$('#cob').innerHTML='<p>'+tx('Your cart is empty. Add a programme first.')+'</p>';$('#cow').style.display='none'}
+else{$('#cob').innerHTML=h+'<div class="ci"><b>'+tx('Total')+'</b><b>'+money(t)+'</b></div>';$('#cow').style.display='inline-block';$('#cow').href=wa(LANG==='ar'?('مرحباً! أرغب في طلب: '+cart.map(function(x){return tx(x.n)+' ('+money(x.p)+')'}).join('، ')+'. الإجمالي '+money(t)+'.'):('Hello! I would like to order: '+cart.map(function(x){return x.n+' ('+money(x.p)+')'}).join(', ')+'. Total '+money(t)+'.'))}
+tog(false);$('#chk').showModal()};
+var waClicked=false;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)waClicked=true},true);
+function sendLead(em){var sec=Math.round(performance.now()/1000),d=new Date(),f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/bavlyfit@gmail.com';f.target='leadframe';f.style.display='none';
+var F={_subject:'New BAVLY FIT subscriber: '+em,_template:'table',_captcha:'false','Subscriber email':em,'Time sent (Cairo)':d.toLocaleString('en-GB',{timeZone:'Africa/Cairo',hour12:false}),'Time sent (UTC)':d.toISOString(),'Time spent on the website':Math.floor(sec/60)+' min '+(sec%60)+' sec','Went to WhatsApp from the website':waClicked?'Yes':'No','Site language':LANG==='ar'?'Arabic':'English'};
+Object.keys(F).forEach(function(k){var x=document.createElement('input');x.type='hidden';x.name=k;x.value=F[k];f.appendChild(x)});document.body.appendChild(f);f.submit();setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f)},5000)}
+$('.news button').onclick=function(){var i=$('.news input'),m=$('#nm'),em=i.value.trim();if(!emailOK(em)){m.textContent=tx('Please enter a valid email address.');return}sendLead(em);m.textContent=tx('Subscribed. Welcome to BAVLY FIT.');i.value=''};
+var pg=$('#programs');function showP(){pg.classList.add('show');setTimeout(function(){pg.scrollIntoView({behavior:'smooth'})},60)}
+$$('a[href="#programs"]').forEach(function(a){a.onclick=function(e){e.preventDefault();showP()}});
+if(location.hash==='#programs')showP();
+window.addEventListener('hashchange',function(){if(location.hash==='#programs')showP()});
+var ENT=document.title;
+function walk(ar){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,l=[];while(n=w.nextNode())l.push(n);
+l.forEach(function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))return;var v=n.nodeValue,k=v.trim();
+if(ar){if(n._en===undefined&&AR[k]){n._en=v;n.nodeValue=v.replace(k,AR[k])}}else if(n._en!==undefined){n.nodeValue=n._en;n._en=undefined}})}
+function attrs(ar){$$('[placeholder],[aria-label]').forEach(function(e){['placeholder','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(!v||a==='aria-label'&&e.id==='lang')return;var o=e['_'+a];
+if(ar){if(o===undefined&&AR[v]){e['_'+a]=v;e.setAttribute(a,AR[v])}}else if(o!==undefined){e.setAttribute(a,o);e['_'+a]=undefined}})})}
+function setLang(l){LANG=l;var ar=l==='ar',d=document.documentElement;if(ar&&!document.getElementById('cairo')){var lk=document.createElement('link');lk.id='cairo';lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap';document.head.appendChild(lk)}d.lang=l;d.dir=ar?'rtl':'ltr';walk(ar);attrs(ar);document.title=ar?AR.__title:ENT;
+$('#langt').textContent=ar?'English':'العربية';
+$$('.plan[data-prices]').forEach(function(c){var i=Math.max(0,$$('.tabs span',c).findIndex(function(x){return x.classList.contains('on')}));c._set(i)});
+draw();$$('.copy').forEach(function(b){b.textContent=tx('Copy')});genWA();
+try{localStorage.setItem('lang',l)}catch(e){}}
+$('#lang').onclick=function(){setLang(LANG==='ar'?'en':'ar')};
+try{if(localStorage.getItem('lang')==='ar')setLang('ar')}catch(e){}
+var navA=$$('#mainnav a'),spy={};navA.forEach(function(a){spy[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){navA.forEach(function(a){a.classList.remove('on')});var a=spy[x.target.id];if(a){a.classList.add('on');var nv=a.parentElement,ar2=a.getBoundingClientRect(),nr=nv.getBoundingClientRect();nv.scrollBy(ar2.left+ar2.width/2-nr.left-nr.width/2,0)}}})},{rootMargin:'-35% 0px -60% 0px'});
+Object.keys(spy).forEach(function(id){var e=document.getElementById(id);if(e)so.observe(e)})}
+var root=document.documentElement,tb=$('#theme');
+function curTheme(){return root.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function setTheme(t,save){root.setAttribute('data-theme',t);tb.setAttribute('aria-checked',t==='dark');if(save){try{localStorage.setItem('theme',t)}catch(e){}}}
+try{localStorage.removeItem('theme')}catch(e){}
+if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)'),sysFn=function(){root.removeAttribute('data-theme');tb.setAttribute('aria-checked',mq.matches?'true':'false')};if(mq.addEventListener)mq.addEventListener('change',sysFn);else if(mq.addListener)mq.addListener(sysFn)}
+tb.setAttribute('aria-checked',curTheme()==='dark');
+tb.onclick=function(){setTheme(curTheme()==='dark'?'light':'dark',false)};
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){$$('.stat b[data-count]').forEach(function(el){var end=+el.dataset.count,suf=el.dataset.suf||'',t0=null;
+function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e).toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(f)}
+el.textContent='0'+suf;requestAnimationFrame(f)})}
+var pb=$('.prog'),tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pb.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')';tk=false})},{passive:true});
+
+})();
+</script>
+</body></html>
